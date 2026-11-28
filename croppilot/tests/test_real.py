@@ -46,6 +46,10 @@ def test_vijayanagara_uses_its_own_weather_and_bellary_yields(cp):
     assert abs(by_h["jowar"]["yields"]["typical"] - by_b["jowar"]["yields"]["typical"]) < 1e-9
     assert by_h["maize"]["yield_method"] == "model"
     assert abs(by_h["maize"]["yields"]["typical"] - by_b["maize"]["yields"]["typical"]) > 1e-6
+    from croppilot.explain import template
+    text = template(by_h["maize"], ctx_h)
+    assert "Bellary district average (shown for Vijayanagara)" in text
+    assert "Vijayanagara district average" not in text
 def test_apy_official_format_converter(tmp_path):
     f = tmp_path / "apy.csv"
     pd.DataFrame({"State": ["Karnataka"] * 2, "District": ["1. BIJAPUR", "BIJAPUR"], "Crop": ["Wheat", "Gram"],

@@ -58,6 +58,9 @@ describe("profit math & ranking", () => {
     const h = Object.fromEntries(hos.results.map((r) => [r.crop, r]));
     const b = Object.fromEntries(bal.results.map((r) => [r.crop, r]));
     expect(h.jowar.yields!.typical).toBeCloseTo(b.jowar.yields!.typical, 6);
+    const explained = template(h.maize, hos.ctx);
+    expect(explained).toMatch(/Bellary district average \(shown for Vijayanagara\)/);
+    expect(explained).not.toMatch(/Vijayanagara district average/);
     expect(Math.abs(h.maize.yields!.typical - b.maize.yields!.typical)).toBeGreaterThan(1e-4);
     expect(DATA.taluks.length).toBe(240);
     expect(new Set(DATA.taluks.map((t) => t.district)).size).toBe(31);

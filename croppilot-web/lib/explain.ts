@@ -7,12 +7,18 @@ const PM: Record<string, string> = { base_msp: "MSP", base_hist_ratio_x_msp: "MS
 const LEGUMES = ["tur", "moong", "urad", "gram", "groundnut", "soybean"];
 export const rs = (x: number) => `Rs ${Math.round(x).toLocaleString("en-IN")}`;
 const title = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+/** Name the district the yield number actually comes from. Vijayanagara plans on the Bellary series. */
+export function yieldPlace(ctx: Context): string {
+  const planning = title(ctx.district);
+  const source = title(ctx.yield_district || ctx.district);
+  return source === planning ? `${planning} district average` : `${source} district average (shown for ${planning})`;
+}
 
 export function template(r: CropResult, ctx: Context): string {
   if (!r.feasible) return `${r.label}: not offered - ${r.reasons.join("; ")}.`;
   const y = r.yields!, p = r.prices!;
   return `#${r.rank} ${r.label}: typical net ${rs(r.net_typical!)}/acre (range ${rs(r.net_worst!)} to ${rs(r.net_best!)}). ` +
-    `Yield ${y.bad.toFixed(1)}/${y.typical.toFixed(1)}/${y.good.toFixed(1)} q/acre (bad/typical/good; ${title(ctx.district)} district average, ` +
+    `Yield ${y.bad.toFixed(1)}/${y.typical.toFixed(1)}/${y.good.toFixed(1)} q/acre (bad/typical/good; ${yieldPlace(ctx)}, ` +
     `method: ${YM[r.yield_method!]}, latest data ${r.last_yield_year}). Price ${rs(p.low)}-${rs(p.high)}/q (base ${rs(p.base)}; ` +
     `${PM[r.price_method!]}; MSP ${rs(r.msp!)}${r.price_feed === "mandi_sowing" ? "" : "; no sowing-month mandi price for this market"}). Cost ~${rs(r.cost!)}/acre (CACP all-India cost/q x district yield - approximation).` +
     (LEGUMES.includes(r.crop) ? " Legume: adds nitrogen for the next crop." : "");
