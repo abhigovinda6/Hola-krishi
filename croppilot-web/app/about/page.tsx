@@ -39,7 +39,7 @@ export default function About() {
         <tbody>{pm.map((m, i) => <tr key={i}><td>{m.crop}</td><td>{m.season}</td><td>{m.model_MAE}</td><td>{m.base_msp_MAE}</td><td>{m.base_last_season_MAE}</td><td>{m.base_hist_ratio_x_msp_MAE}</td><td>{m.chosen_MAE}</td></tr>)}</tbody></table>
 <table className="mini"><thead><tr><th>Year</th><th>Rows</th><th>Model</th><th>MSP</th><th>Last season</th><th>App uses</th></tr></thead>
         <tbody>{H.price_by_year.map((m) => <tr key={m.year}><td>{m.year}</td><td>{m.n}</td><td>{m.model_MAE}</td><td>{m.base_msp_MAE}</td><td>{m.base_last_season_MAE}</td><td>{m.chosen_MAE}</td></tr>)}</tbody></table></div>
-        <p className="muted">The price model needs this season&apos;s sowing-time mandi prices, which the app doesn&apos;t fetch live. Live estimates therefore use the MSP-based method that did best in the training years.</p></div>
+        <p className="muted">Where the taluk&apos;s market has a 2025 sowing-month mandi price, that quote is passed through the price model. Other markets keep the MSP-based method that did best in the training years, and the compare page says which one was used.</p></div>
       <p className="muted">These are estimates, not guarantees. Please check with your Raitha Samparka Kendra or KVK.</p>
     </>
   );
