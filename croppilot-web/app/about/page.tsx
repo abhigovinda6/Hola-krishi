@@ -11,7 +11,7 @@ export default function About() {
         <p className="sub">Hola Krishi uses only public data. When the data is thin we say so instead of guessing.</p></div>
       <div className="grid2">
         <div className="card"><h3>Sources</h3><ul className="plain">
-          <li><b>Yields:</b> DES district crop statistics (APY, via India Data Portal), 1997-98 to 2024-25 (28 seasons), for 30 districts. Vijayanagara uses the Bellary series; its rain and temperature are NASA POWER at Hosapete.</li>
+          <li><b>Yields:</b> DES district crop statistics (APY, via India Data Portal), 1997-98 to 2024-25 (28 seasons), for 30 districts. Vijayanagara uses the Bellary series; its rain and temperature are NASA POWER at Hosapete. Sesame and niger are added from the public APY mirror and stop at 2014-15, because the later India Data Portal extract in this repo does not include them.</li>
           <li><b>Market prices:</b> AGMARKNET daily mandi prices, 2002–2024, for all 14 crops (public mirrors). Current prices are estimated from MSP 2025-26.</li>
           <li><b>Rain and temperature:</b> NASA POWER, 1997–2024. IMD gridded rainfall was compared and gave slightly worse results.</li>
           <li><b>Costs:</b> CACP A2+FL cost per quintal (all-India).</li>

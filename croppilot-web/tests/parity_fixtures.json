@@ -252,6 +252,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -402,6 +422,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -476,9 +516,37 @@
 "price_base": 4886.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 5,
+"net_typical": 6085.050574352224,
+"net_worst": -7058.985754915122,
+"yields": {
+"bad": 1.3025997858640181,
+"typical": 2.3594680659243594,
+"good": 3.6274619525256337
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "niger",
+"feasible": true,
+"rank": 6,
+"net_typical": 2134.567781905991,
+"net_worst": -1824.467490905945,
+"yields": {
+"bad": 0.73868725108104,
+"typical": 0.9762192396248666,
+"good": 1.4398187131325533
+},
+"yield_method": "base_hist_mean",
+"price_base": 9537.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 7,
 "net_typical": 4021.888617391669,
 "net_worst": -5367.036259161955,
 "yields": {
@@ -681,6 +749,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -810,6 +898,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -926,6 +1034,20 @@
 "price_base": 2400.0
 },
 {
+"crop": "sesame",
+"feasible": true,
+"rank": 2,
+"net_typical": 4519.400957078573,
+"net_worst": -5242.7480407857665,
+"yields": {
+"bad": 0.9674481168220822,
+"typical": 1.7523900754875876,
+"good": 2.694136198162274
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
 "crop": "paddy",
 "feasible": false,
 "rank": null,
@@ -1017,6 +1139,16 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -1111,9 +1243,23 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 6,
+"net_typical": 5656.359035337069,
+"net_worst": -6561.6805262757125,
+"yields": {
+"bad": 1.210831689592723,
+"typical": 2.1932436469028467,
+"good": 3.371907421277934
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 7,
 "net_typical": 3824.4460652981998,
 "net_worst": -5103.557720346935,
 "yields": {
@@ -1166,6 +1312,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -1232,9 +1388,23 @@
 "price_base": 7721.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 4,
+"net_typical": 8127.81388375258,
+"net_worst": -9428.700998120878,
+"yields": {
+"bad": 1.7398850667146282,
+"typical": 3.151546083334296,
+"good": 4.845207983117001
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 5,
 "net_typical": 7381.422264602337,
 "net_worst": -9850.188482842337,
 "yields": {
@@ -1307,6 +1477,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -1432,6 +1612,26 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -1787,9 +1987,23 @@
 "price_base": 5173.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 5,
+"net_typical": 2415.776776336169,
+"net_worst": -2802.43091537939,
+"yields": {
+"bad": 0.5171346191951327,
+"typical": 0.9367133581751149,
+"good": 1.4401093688341853
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 6,
 "net_typical": 3023.3162409739343,
 "net_worst": -5623.215787670301,
 "yields": {
@@ -1803,7 +2017,7 @@
 {
 "crop": "sunflower",
 "feasible": true,
-"rank": 6,
+"rank": 7,
 "net_typical": 1229.3615579957896,
 "net_worst": -6119.546346918597,
 "yields": {
@@ -1856,6 +2070,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -1964,9 +2188,23 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "niger",
 "feasible": true,
 "rank": 7,
+"net_typical": 2257.4093953164465,
+"net_worst": -1929.463233883801,
+"yields": {
+"bad": 0.7811977464130294,
+"typical": 1.032399393496939,
+"good": 1.5226784167404845
+},
+"yield_method": "base_hist_mean",
+"price_base": 9537.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 8,
 "net_typical": 4139.98259794791,
 "net_worst": -5524.627564125831,
 "yields": {
@@ -2009,6 +2247,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -2089,9 +2337,23 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 5,
+"net_typical": 4462.094005230954,
+"net_worst": -5176.268896231897,
+"yields": {
+"bad": 0.9551806718283029,
+"typical": 1.7301694018567328,
+"good": 2.6599739862130996
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 6,
 "net_typical": 4765.733836853915,
 "net_worst": -6359.665504734468,
 "yields": {
@@ -2105,7 +2367,7 @@
 {
 "crop": "bajra",
 "feasible": true,
-"rank": 6,
+"rank": 7,
 "net_typical": 646.6634639735539,
 "net_worst": -2996.3707393072445,
 "yields": {
@@ -2158,6 +2420,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -2392,6 +2664,26 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -2645,6 +2937,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -2763,6 +3075,26 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -2896,6 +3228,26 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -3190,9 +3542,37 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 7,
+"net_typical": 5656.359035337069,
+"net_worst": -6561.6805262757125,
+"yields": {
+"bad": 1.210831689592723,
+"typical": 2.1932436469028467,
+"good": 3.371907421277934
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "niger",
+"feasible": true,
+"rank": 8,
+"net_typical": 1918.2466968270892,
+"net_worst": -1639.5725483937213,
+"yields": {
+"bad": 0.6638273056427559,
+"typical": 0.8772873589038018,
+"good": 1.2939047960473669
+},
+"yield_method": "base_hist_mean",
+"price_base": 9537.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 9,
 "net_typical": 3824.4460652981998,
 "net_worst": -5103.557720346935,
 "yields": {
@@ -3368,6 +3748,26 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -3710,6 +4110,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -4005,9 +4425,23 @@
 "price_base": 7721.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 7,
+"net_typical": 8127.81388375258,
+"net_worst": -9428.700998120878,
+"yields": {
+"bad": 1.7398850667146282,
+"typical": 3.151546083334296,
+"good": 4.845207983117001
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 8,
 "net_typical": 7381.422264602337,
 "net_worst": -9850.188482842337,
 "yields": {
@@ -4050,6 +4484,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -4158,9 +4602,23 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 7,
+"net_typical": 4239.677876871452,
+"net_worst": -4918.25423183936,
+"yields": {
+"bad": 0.9075690377697588,
+"typical": 1.6439279243540343,
+"good": 2.5273857630925316
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 8,
 "net_typical": 4524.627972901451,
 "net_worst": -6037.920166354447,
 "yields": {
@@ -4203,6 +4661,16 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -4638,6 +5106,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -4856,6 +5344,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -4887,9 +5395,23 @@
 "price_base": 8000.0
 },
 {
-"crop": "sunflower",
+"crop": "sesame",
 "feasible": true,
 "rank": 2,
+"net_typical": 8127.81388375258,
+"net_worst": -9428.700998120878,
+"yields": {
+"bad": 1.7398850667146282,
+"typical": 3.151546083334296,
+"good": 4.845207983117001
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "sunflower",
+"feasible": true,
+"rank": 3,
 "net_typical": 2199.720343386951,
 "net_worst": -6525.455598278382,
 "yields": {
@@ -4903,7 +5425,7 @@
 {
 "crop": "ragi",
 "feasible": true,
-"rank": 3,
+"rank": 4,
 "net_typical": 1596.384292073315,
 "net_worst": -8969.689909949102,
 "yields": {
@@ -4917,7 +5439,7 @@
 {
 "crop": "jowar",
 "feasible": true,
-"rank": 4,
+"rank": 5,
 "net_typical": 1638.9743510825501,
 "net_worst": -11562.859291159619,
 "yields": {
@@ -4990,6 +5512,16 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -5112,9 +5644,37 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 8,
+"net_typical": 5011.470727077658,
+"net_worst": -5813.575424125582,
+"yields": {
+"bad": 1.0727833098823631,
+"typical": 1.943189296354077,
+"good": 2.9874721937878714
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "niger",
+"feasible": true,
+"rank": 9,
+"net_typical": 1582.1999807266793,
+"net_worst": -1352.3451695547856,
+"yields": {
+"bad": 0.5475351798760254,
+"typical": 0.7236003818722972,
+"good": 1.067232982470157
+},
+"yield_method": "base_hist_mean",
+"price_base": 9537.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 10,
 "net_typical": 5017.918727450746,
 "net_worst": -6696.195324579095,
 "yields": {
@@ -5849,6 +6409,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -6320,6 +6900,20 @@
 "price_base": 8768.0
 },
 {
+"crop": "sesame",
+"feasible": true,
+"rank": 8,
+"net_typical": 4519.400957078573,
+"net_worst": -5242.7480407857665,
+"yields": {
+"bad": 0.9674481168220822,
+"typical": 1.7523900754875876,
+"good": 2.694136198162274
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
 "crop": "paddy",
 "feasible": false,
 "rank": null,
@@ -6351,6 +6945,16 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -6484,6 +7088,26 @@
 },
 {
 "crop": "sunflower",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -6806,6 +7430,26 @@
 "yields": null,
 "yield_method": null,
 "price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
 }
 ]
 },
@@ -6932,6 +7576,26 @@
 },
 {
 "crop": "soybean",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "sesame",
+"feasible": false,
+"rank": null,
+"net_typical": null,
+"net_worst": null,
+"yields": null,
+"yield_method": null,
+"price_base": null
+},
+{
+"crop": "niger",
 "feasible": false,
 "rank": null,
 "net_typical": null,
@@ -7218,9 +7882,37 @@
 "price_base": 8768.0
 },
 {
-"crop": "jowar",
+"crop": "sesame",
 "feasible": true,
 "rank": 7,
+"net_typical": 5011.470727077658,
+"net_worst": -5813.575424125582,
+"yields": {
+"bad": 1.0727833098823631,
+"typical": 1.943189296354077,
+"good": 2.9874721937878714
+},
+"yield_method": "base_hist_mean",
+"price_base": 9846.0
+},
+{
+"crop": "niger",
+"feasible": true,
+"rank": 8,
+"net_typical": 1582.1999807266793,
+"net_worst": -1352.3451695547856,
+"yields": {
+"bad": 0.5475351798760254,
+"typical": 0.7236003818722972,
+"good": 1.067232982470157
+},
+"yield_method": "base_hist_mean",
+"price_base": 9537.0
+},
+{
+"crop": "jowar",
+"feasible": true,
+"rank": 9,
 "net_typical": 5017.918727450746,
 "net_worst": -6696.195324579095,
 "yields": {
