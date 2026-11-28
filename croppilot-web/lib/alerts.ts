@@ -51,7 +51,7 @@ export function buildAlerts(results: CropResult[], ctx: Context, opts: { today?:
     if (key && DATA.msp[key]) {
       const prev = DATA.msp_prev[key]; const ch = prev ? ((DATA.msp[key] - prev) / prev) * 100 : null;
       out.push({ id: `msp-${key}-${DATA.current_crop_year}`, kind: "msp", severity: "info", title: `MSP ${DATA.current_crop_year}-${String(DATA.current_crop_year + 1).slice(2)} for ${r.label}: ₹${DATA.msp[key].toLocaleString("en-IN")}/q`,
-        body: ch !== null ? `${ch >= 0 ? "Up" : "Down"} ${Math.abs(ch).toFixed(1)}% on last year (₹${prev.toLocaleString("en-IN")}). Our price estimate uses ${r.price_method === "base_msp" ? "MSP" : "MSP × the historical harvest/MSP ratio"}.` : "Our price estimate is anchored to MSP.", href: `/crop/${r.crop}` });
+        body: ch !== null ? `${ch >= 0 ? "Up" : "Down"} ${Math.abs(ch).toFixed(1)}% on last year (₹${prev.toLocaleString("en-IN")}). Our price estimate uses ${r.price_method === "mandi_model" ? "the sowing-month mandi price" : r.price_method === "base_msp" ? "MSP" : "MSP × the historical harvest/MSP ratio"}.` : "Our price estimate is anchored to MSP.", href: `/crop/${r.crop}` });
     }
   }
   if (opts.phKnown === false) out.push({ id: `soil-test-${ctx.taluk}`, kind: "soil", severity: "action", title: "Get a soil test", body: "You haven't entered a measured pH, so we assumed 7.0. A Soil Health Card test at your Raitha Samparka Kendra makes the crop rules reliable.", href: "/soil" });

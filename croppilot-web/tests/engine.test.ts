@@ -62,6 +62,17 @@ describe("profit math & ranking", () => {
     expect(DATA.taluks.length).toBe(240);
     expect(new Set(DATA.taluks.map((t) => t.district)).size).toBe(31);
   });
+  it("uses a sowing-month mandi price when the market has one, else MSP", async () => {
+    const fed = await evaluate({ taluk: "Kotturu", season: "Kharif", area_acres: 2, soil_ph: 7, soil_type: "red", irrigation: "full" }, onnxPredict);
+    const bajra = fed.results.find((r) => r.crop === "bajra")!;
+    expect(bajra.price_feed).toBe("mandi_sowing");
+    expect(bajra.price_method).toBe("mandi_model");
+    expect(bajra.prices!.base).toBeCloseTo(2271.7, 1);
+    const plain = await evaluate(V1, onnxPredict);
+    const sun = plain.results.find((r) => r.crop === "sunflower")!;
+    expect(sun.price_feed).toBe("msp_fallback");
+    expect(sun.prices!.base).toBeCloseTo(sun.msp!, 6);
+  });
   it("V1 ranks sunflower first; grid ordered; ranks contiguous", async () => {
     const { results, ctx } = await evaluate(V1, onnxPredict);
     const ok = results.filter((r) => r.feasible);

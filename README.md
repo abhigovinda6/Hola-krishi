@@ -7,7 +7,7 @@ That URL is the live demo of the current web app (v3). This repository is the op
 Hola Krishi is a crop season planner for farmers in Karnataka. You enter a taluk, the season (Kharif or Rabi), soil pH, soil type, irrigation, and the previous crop. Nitrogen, phosphorus and potassium from a Soil Health Card are optional: if you leave them blank, the ranking is unchanged; if you enter them, each reading nudges the score by Rs 400 per acre using the Soil Health Card low / medium / high classes. Legumes are not moved by the nitrogen reading, because they fix nitrogen. The app then:
 
 1. **Filters with rules.** It keeps only crops that have enough local data and that fit the field: soil pH, rainfed soil and rainfall or irrigation, and crop rotation.
-2. **Estimates yield and price.** Yield is a district figure. For each crop the app uses whichever method did best in training: a pooled gradient-boosting model, the district historical average, or last season. Price for a recommendation is the Minimum Support Price, or MSP times the historical harvest-price ratio, because the app does not fetch this season's mandi prices live.
+2. **Estimates yield and price.** Yield is a district figure. For each crop the app uses whichever method did best in training: a pooled gradient-boosting model, the district historical average, or last season. Where the taluk's market has a 2025 sowing-month mandi price, that quote and the previous harvest are passed through the trained price model. Otherwise the price is the Minimum Support Price, or MSP times the historical harvest-price ratio, and the page says so.
 3. **Computes profit.** Per acre, profit is yield times the farm-gate price, minus cost. The farm-gate price is the estimated price after a 5% deduction and Rs 50 per quintal for transport. Cost is the CACP all-India cost per quintal times that district's average yield.
 4. **Ranks the crops.** Rank is 60% typical-year profit plus 40% worst-case profit, with a small bonus for legumes.
 
@@ -95,7 +95,7 @@ Hyper-parameters, the rain source, each crop's yield method, and the error bands
 | Yield | 1997–2016 | 2017–2024 |
 | Price | 2002–2019 | 2020–2024 |
 
-On the price holdout, the price model is about **30% better than MSP** (mean absolute error about Rs 520 per quintal, versus about Rs 747 for MSP alone). The live app does not have this season's sowing-time mandi price, so the recommendation still uses the MSP-based method that won in the training years.
+On the price holdout, the price model is about **30% better than MSP** (mean absolute error about Rs 520 per quintal, versus about Rs 747 for MSP alone). The live recommendation uses that model when the taluk's market has a sowing-month modal price in the 2025 AGMARKNET extract (`data/sowing_quotes.csv`). Markets that are not in that extract keep the MSP-based method, and the compare page says which one was used.
 
 The models shipped in the app are **refit on all years** with those same settings: yield on 1997–2024 and price on 2002–2024. The holdout models are kept beside them (`yield_model_holdout_1997_2016.joblib`, `price_model_holdout_2002_2019.joblib`) as the published check. For yield, each crop uses the **best method** for that crop and season (the model, the district average, or last season), chosen on the training years. Numbers are in `croppilot/models/metrics.json` under `holdout` and `live_model`.
 

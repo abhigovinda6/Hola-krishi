@@ -75,6 +75,19 @@ def test_price_method_used_needs_no_live_data():
     m = json.loads((MODELS / "metrics.json").read_text())
     assert set(m["price_method_used"].values()) <= {"base_msp", "base_hist_ratio_x_msp"}
 
+def test_sowing_mandi_price_or_msp_fallback(cp):
+    fed, _ = cp.evaluate(dict(taluk="Kotturu", season="Kharif", area_acres=2, soil_ph=7.0,
+                              soil_type="red", irrigation="full"))
+    bajra = next(r for r in fed if r["crop"] == "bajra")
+    assert bajra["feasible"] and bajra["price_feed"] == "mandi_sowing" and bajra["price_method"] == "mandi_model"
+    assert abs(bajra["prices"]["base"] - 2271.7) < 1e-6
+    assert bajra["sow_price"] == 2145.0
+    plain, _ = cp.evaluate(dict(taluk="Indi", season="Rabi", area_acres=2, soil_ph=7.5,
+                                soil_type="deep_black", irrigation="none"))
+    sun = next(r for r in plain if r["crop"] == "sunflower")
+    assert sun["price_feed"] == "msp_fallback" and sun["price_method"] == "base_msp"
+    assert sun["prices"]["base"] == sun["msp"]
+
 # ---- (4) recommendations ----
 @pytest.mark.parametrize("fid", ["V1", "V2", "D1", "M1"])
 def test_sample_fields_sane(cp, fid):

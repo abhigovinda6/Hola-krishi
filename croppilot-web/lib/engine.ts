@@ -4,6 +4,7 @@
 import { DATA, type Season, type Normal, type Irrigation } from "./data";
 import { validateField, type Field } from "./schema";
 import { soilNudge } from "./soil_npk";
+import quotes from "@/data/sowing_quotes.json";
 
 export type Predict = (features: number[]) => Promise<number>;
 const SCEN = ["bad", "typical", "good"] as const;
@@ -12,7 +13,7 @@ const PSCEN = ["low", "base", "high"] as const;
 export interface CropResult {
   crop: string; label: string; label_kn: string; feasible: boolean; data_ok: boolean; reasons: string[];
   yields?: Record<(typeof SCEN)[number], number>; yield_method?: string;
-  prices?: Record<(typeof PSCEN)[number], number>; price_method?: string; msp?: number; cost?: number;
+  prices?: Record<(typeof PSCEN)[number], number>; price_method?: string; price_feed?: string; sow_price?: number | null; msp?: number; cost?: number;
   grid?: Record<string, number>; net_typical?: number; net_worst?: number; net_best?: number;
   last_yield_year?: number; price_basis?: string; score?: number; rank?: number;
   soil_nudge?: number; soil_notes?: string[];
@@ -84,15 +85,25 @@ export async function yieldEstimate(district: string, season: Season, crop: stri
   return { ys, method, point };
 }
 
-export function priceEstimate(crop: string, season: Season) {
+type Quote = { sow: number; point: number; msp: number };
+const QUOTES = quotes as Record<string, Quote>;
+
+export function priceEstimate(crop: string, season: Season, market = "") {
   const key = DATA.crops[crop].msp_key[season]!;
   const msp = DATA.msp[key];
   const ck = `${crop}|${season}`;
-  const method = DATA.meta.price_method_used[ck] ?? "base_msp";
-  const point = method === "base_hist_ratio_x_msp" ? msp * Math.exp(DATA.meta.hist_harvest_to_msp_logratio[ck]) : msp;
-  const band = DATA.meta.price_band_log[`${ck}|${method}`] ?? DATA.meta.price_band_log["ALL|base_msp"];
+  const hit = QUOTES[`${crop}|${season}|${market}`];
+  let point: number, method: string, feed: string, bandKey: string;
+  if (hit) { point = hit.point; method = "mandi_model"; feed = "mandi_sowing"; bandKey = `${ck}|model`; }
+  else {
+    method = DATA.meta.price_method_used[ck] ?? "base_msp";
+    feed = "msp_fallback";
+    point = method === "base_hist_ratio_x_msp" ? msp * Math.exp(DATA.meta.hist_harvest_to_msp_logratio[ck]) : msp;
+    bandKey = `${ck}|${method}`;
+  }
+  const band = DATA.meta.price_band_log[bandKey] ?? DATA.meta.price_band_log["ALL|base_msp"];
   // base = point estimate; low/high = 10th/90th percentile of held-out errors
-  return { ps: { low: point * Math.exp(band[0]), base: point, high: point * Math.exp(band[2]) }, method, msp };
+  return { ps: { low: point * Math.exp(band[0]), base: point, high: point * Math.exp(band[2]) }, method, msp, feed, sow: hit?.sow ?? null };
 }
 
 export const farmgate = (p: number) => p * (1 - DATA.farmgate_deduction) - DATA.transport_rs_per_q;
@@ -108,14 +119,14 @@ export async function evaluate(input: unknown, predict: Predict): Promise<{ resu
     const r: CropResult = { crop: c, label: a.label, label_kn: a.label_kn, ...fe };
     if (fe.feasible) {
       const { ys, method: ym } = await yieldEstimate(district, season, c, normal, predict);
-      const { ps, method: pm, msp } = priceEstimate(c, season);
+      const { ps, method: pm, msp, feed, sow } = priceEstimate(c, season, market);
       const src = yieldDistrict(district);
       const hm = DATA.meta.hist_mean_yield[`${src}|${season}|${c}`];
       const cost = DATA.costs[c] * hm; // Rs/acre (approximation: CACP all-India cost/q x parent-district mean yield)
       const grid: Record<string, number> = {};
       for (const y of SCEN) for (const p of PSCEN) grid[`${y}/${p}`] = ys[y] * farmgate(ps[p]) - cost;
       const vals = Object.values(grid);
-      Object.assign(r, { yields: ys, yield_method: ym, prices: ps, price_method: pm, msp, cost, grid,
+      Object.assign(r, { yields: ys, yield_method: ym, prices: ps, price_method: pm, price_feed: feed, sow_price: sow, msp, cost, grid,
         net_typical: grid["typical/base"], net_worst: Math.min(...vals), net_best: Math.max(...vals),
         last_yield_year: DATA.meta.last_yield_year[`${src}|${season}|${c}`],
         price_basis: DATA.coverage.find((x) => x.district === src && x.season === season && x.crop === c)?.price_basis ?? "" });

@@ -13,7 +13,7 @@ export const W_TYPICAL = 0.6, W_WORST = 0.4, PULSE_BONUS = 1500; // must match l
 type R = {
   crop: string; label: string; label_kn: string; feasible: boolean; reasons: string[]; rank?: number; score?: number;
   yields?: { bad: number; typical: number; good: number }; yield_method?: string; last_yield_year?: number;
-  prices?: { low: number; base: number; high: number }; price_method?: string; msp?: number; cost?: number;
+  prices?: { low: number; base: number; high: number }; price_method?: string; price_feed?: string; msp?: number; cost?: number;
   net_typical?: number; net_worst?: number; net_best?: number; soil_nudge?: number;
 };
 type A = { id: string; kind: string; severity: string; title: string; body: string };
@@ -23,7 +23,8 @@ const L = {
         base_hist_mean: { en: "district average of past seasons", kn: "ಹಿಂದಿನ ಹಂಗಾಮುಗಳ ಜಿಲ್ಲಾ ಸರಾಸರಿ" },
         base_last_season: { en: "last reported season", kn: "ಕೊನೆಯ ವರದಿಯಾದ ಹಂಗಾಮು" } } as Record<string, Record<Lang, string>>,
   pm: { base_msp: { en: "MSP 2025-26", kn: "MSP 2025-26" },
-        base_hist_ratio_x_msp: { en: "MSP 2025-26 × past harvest-price/MSP ratio", kn: "MSP 2025-26 × ಹಿಂದಿನ ಕೊಯ್ಲು ಬೆಲೆ/MSP ಅನುಪಾತ" } } as Record<string, Record<Lang, string>>,
+        base_hist_ratio_x_msp: { en: "MSP 2025-26 × past harvest-price/MSP ratio", kn: "MSP 2025-26 × ಹಿಂದಿನ ಕೊಯ್ಲು ಬೆಲೆ/MSP ಅನುಪಾತ" },
+        mandi_model: { en: "sowing-month mandi price (2025)", kn: "ಬಿತ್ತನೆ ತಿಂಗಳ ಮಂಡಿ ಬೆಲೆ (2025)" } } as Record<string, Record<Lang, string>>,
 };
 export const yieldMethodText = (m: string, l: Lang) => L.ym[m]?.[l] ?? m;
 export const priceMethodText = (m: string, l: Lang) => L.pm[m]?.[l] ?? m;
@@ -55,8 +56,8 @@ export function buildTiles(results: R[], alerts: A[], lang: Lang) {
     return {
       crop: r.crop, name: name(r), alt: kn ? r.label : r.label_kn, rank: i + 1, medal: medalFor(i), score: r.score!, legume,
       note: kn
-        ? `ಇಳುವರಿ: ${yieldMethodText(r.yield_method!, lang)} (ಜಿಲ್ಲಾ ಮಟ್ಟ, ಇತ್ತೀಚಿನ ದತ್ತಾಂಶ ${r.last_yield_year}). ಬೆಲೆ: ${priceMethodText(r.price_method!, lang)}. ವೆಚ್ಚ: CACP ಅಂದಾಜು.`
-        : `Yield from the ${yieldMethodText(r.yield_method!, lang)} (district level, latest data ${r.last_yield_year}). Price from ${priceMethodText(r.price_method!, lang)}. Cost is a CACP-based approximation.`,
+        ? `ಇಳುವರಿ: ${yieldMethodText(r.yield_method!, lang)} (ಜಿಲ್ಲಾ ಮಟ್ಟ, ಇತ್ತೀಚಿನ ದತ್ತಾಂಶ ${r.last_yield_year}). ಬೆಲೆ: ${priceMethodText(r.price_method!, lang)}${r.price_feed === "mandi_sowing" ? "" : ". ಈ ಮಾರುಕಟ್ಟೆಗೆ ಬಿತ್ತನೆ ತಿಂಗಳ ಮಂಡಿ ಬೆಲೆ ಇಲ್ಲ"}. ವೆಚ್ಚ: CACP ಅಂದಾಜು.`
+        : `Yield from the ${yieldMethodText(r.yield_method!, lang)} (district level, latest data ${r.last_yield_year}). Price from ${priceMethodText(r.price_method!, lang)}${r.price_feed === "mandi_sowing" ? "" : ". No sowing-month mandi price for this market"}. Cost is a CACP-based approximation.`,
       yields: r.yields!, latestYear: r.last_yield_year, price: r.prices!.base, priceLow: r.prices!.low, priceHigh: r.prices!.high,
       priceSource: priceMethodText(r.price_method!, lang), msp: r.msp!, cost: r.cost!,
       typical: r.net_typical!, worst: r.net_worst!, best: r.net_best!,

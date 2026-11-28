@@ -3,7 +3,7 @@ import type { CropResult, Context } from "./engine";
 import { factLines, checkSummary } from "./summary_guard";
 
 const YM: Record<string, string> = { model: "ML model (weather + last season)", base_hist_mean: "district historical average", base_last_season: "last reported season" };
-const PM: Record<string, string> = { base_msp: "MSP", base_hist_ratio_x_msp: "MSP x historical harvest-price/MSP ratio" };
+const PM: Record<string, string> = { base_msp: "MSP", base_hist_ratio_x_msp: "MSP x historical harvest-price/MSP ratio", mandi_model: "sowing-month mandi price" };
 const LEGUMES = ["tur", "moong", "urad", "gram", "groundnut", "soybean"];
 export const rs = (x: number) => `Rs ${Math.round(x).toLocaleString("en-IN")}`;
 const title = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
@@ -14,7 +14,7 @@ export function template(r: CropResult, ctx: Context): string {
   return `#${r.rank} ${r.label}: typical net ${rs(r.net_typical!)}/acre (range ${rs(r.net_worst!)} to ${rs(r.net_best!)}). ` +
     `Yield ${y.bad.toFixed(1)}/${y.typical.toFixed(1)}/${y.good.toFixed(1)} q/acre (bad/typical/good; ${title(ctx.district)} district average, ` +
     `method: ${YM[r.yield_method!]}, latest data ${r.last_yield_year}). Price ${rs(p.low)}-${rs(p.high)}/q (base ${rs(p.base)}; ` +
-    `${PM[r.price_method!]}; MSP ${rs(r.msp!)}). Cost ~${rs(r.cost!)}/acre (CACP all-India cost/q x district yield - approximation).` +
+    `${PM[r.price_method!]}; MSP ${rs(r.msp!)}${r.price_feed === "mandi_sowing" ? "" : "; no sowing-month mandi price for this market"}). Cost ~${rs(r.cost!)}/acre (CACP all-India cost/q x district yield - approximation).` +
     (LEGUMES.includes(r.crop) ? " Legume: adds nitrogen for the next crop." : "");
 }
 
