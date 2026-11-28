@@ -526,3 +526,58 @@ YADGIR,Rabi,maize,15,2010,2024,140,0,msp,False,mean area 140 ha (<1000)
 YADGIR,Rabi,safflower,15,2010,2024,394,14,market,False,mean area 394 ha (<1000)
 YADGIR,Rabi,sunflower,15,2010,2024,1073,23,market,True,
 YADGIR,Rabi,wheat,15,2010,2024,577,1,msp,False,mean area 577 ha (<1000)
+BAGALKOT,Kharif,niger,17,1998,2014,183,0,msp,False,mean area 183 ha (<1000)
+BANGALORE RURAL,Kharif,niger,17,1998,2014,1499,0,msp,True,
+BELGAUM,Kharif,niger,17,1998,2014,613,0,msp,False,mean area 613 ha (<1000)
+BELLARY,Kharif,niger,17,1998,2014,799,0,msp,False,mean area 799 ha (<1000)
+BENGALURU URBAN,Kharif,niger,17,1998,2014,463,0,msp,False,mean area 463 ha (<1000)
+BIDAR,Kharif,niger,17,1998,2014,5052,0,msp,True,
+BIJAPUR,Kharif,niger,17,1998,2014,549,0,msp,False,mean area 549 ha (<1000)
+CHAMARAJANAGAR,Kharif,niger,17,1998,2014,813,0,msp,False,mean area 813 ha (<1000)
+CHIKBALLAPUR,Kharif,niger,8,2007,2014,254,0,msp,False,only 8 yield seasons (<10); mean area 254 ha (<1000)
+CHIKMAGALUR,Kharif,niger,17,1998,2014,854,0,msp,False,mean area 854 ha (<1000)
+CHITRADURGA,Kharif,niger,17,1998,2014,347,0,msp,False,mean area 347 ha (<1000)
+DAVANGERE,Kharif,niger,17,1998,2014,580,0,msp,False,mean area 580 ha (<1000)
+DHARWAD,Kharif,niger,17,1998,2014,335,0,msp,False,mean area 335 ha (<1000)
+GADAG,Kharif,niger,17,1998,2014,719,0,msp,False,mean area 719 ha (<1000)
+GULBARGA,Kharif,niger,17,1998,2014,1436,0,msp,True,
+HASSAN,Kharif,niger,17,1998,2014,4087,0,msp,True,
+HAVERI,Kharif,niger,17,1998,2014,817,0,msp,False,mean area 817 ha (<1000)
+KOLAR,Kharif,niger,17,1998,2014,551,0,msp,False,mean area 551 ha (<1000)
+KOPPAL,Kharif,niger,17,1998,2014,1265,0,msp,True,
+MANDYA,Kharif,niger,17,1998,2014,1732,0,msp,True,
+MYSORE,Kharif,niger,17,1998,2014,3059,0,msp,True,
+RAICHUR,Kharif,niger,12,1998,2011,37,0,msp,False,mean area 37 ha (<1000)
+RAMANAGARA,Kharif,niger,8,2007,2014,977,0,msp,False,only 8 yield seasons (<10); mean area 977 ha (<1000)
+SHIMOGA,Kharif,niger,17,1998,2014,110,0,msp,False,mean area 110 ha (<1000)
+TUMKUR,Kharif,niger,17,1998,2014,1621,0,msp,True,
+YADGIR,Kharif,niger,5,2010,2014,37,0,msp,False,only 5 yield seasons (<10); mean area 37 ha (<1000)
+BAGALKOT,Kharif,sesame,17,1998,2014,1446,0,msp,True,
+BANGALORE RURAL,Kharif,sesame,17,1998,2014,894,0,msp,False,mean area 894 ha (<1000)
+BELGAUM,Kharif,sesame,17,1998,2014,664,0,msp,False,mean area 664 ha (<1000)
+BELLARY,Kharif,sesame,17,1998,2014,3737,0,msp,True,
+BENGALURU URBAN,Kharif,sesame,16,1998,2014,71,0,msp,False,mean area 71 ha (<1000)
+BIDAR,Kharif,sesame,17,1998,2014,7359,0,msp,True,
+BIJAPUR,Kharif,sesame,17,1998,2014,807,0,msp,False,mean area 807 ha (<1000)
+CHAMARAJANAGAR,Kharif,sesame,17,1998,2014,1499,0,msp,True,
+CHIKMAGALUR,Kharif,sesame,17,1998,2014,5249,0,msp,True,
+CHITRADURGA,Kharif,sesame,17,1998,2014,3795,0,msp,True,
+DAKSHIN KANNAD,Kharif,sesame,14,1998,2011,523,0,msp,False,mean area 523 ha (<1000)
+DAVANGERE,Kharif,sesame,17,1998,2014,1330,0,msp,True,
+DHARWAD,Kharif,sesame,17,1998,2014,297,0,msp,False,mean area 297 ha (<1000)
+GADAG,Kharif,sesame,17,1998,2014,1353,0,msp,True,
+GULBARGA,Kharif,sesame,17,1998,2014,15234,0,msp,True,
+HASSAN,Kharif,sesame,17,1998,2014,3767,0,msp,True,
+HAVERI,Kharif,sesame,17,1998,2014,656,0,msp,False,mean area 656 ha (<1000)
+KODAGU,Kharif,sesame,4,2005,2008,8,0,msp,False,only 4 yield seasons (<10); mean area 8 ha (<1000)
+KOLAR,Kharif,sesame,6,1998,2014,181,0,msp,False,only 6 yield seasons (<10); mean area 181 ha (<1000)
+KOPPAL,Kharif,sesame,17,1998,2014,9240,0,msp,True,
+MANDYA,Kharif,sesame,17,1998,2014,4792,0,msp,True,
+MYSORE,Kharif,sesame,17,1998,2014,7592,0,msp,True,
+RAICHUR,Kharif,sesame,17,1998,2014,4809,0,msp,True,
+RAMANAGARA,Kharif,sesame,8,2007,2014,2627,0,msp,False,only 8 yield seasons (<10)
+SHIMOGA,Kharif,sesame,17,1998,2014,94,0,msp,False,mean area 94 ha (<1000)
+TUMKUR,Kharif,sesame,17,1998,2014,582,0,msp,False,mean area 582 ha (<1000)
+UDUPI,Kharif,sesame,15,1998,2014,130,0,msp,False,mean area 130 ha (<1000)
+UTTAR KANNAD,Kharif,sesame,13,1998,2011,5,0,msp,False,mean area 5 ha (<1000)
+YADGIR,Kharif,sesame,5,2010,2014,213,0,msp,False,only 5 yield seasons (<10); mean area 213 ha (<1000)

@@ -56,7 +56,9 @@
   "sunflower|Rabi": "base_last_season",
   "tur|Kharif": "model",
   "urad|Kharif": "base_hist_mean",
-  "wheat|Rabi": "base_last_season"
+  "wheat|Rabi": "base_last_season",
+  "sesame|Kharif": "base_hist_mean",
+  "niger|Kharif": "base_hist_mean"
  },
  "yield_band_log": {
   "bajra|Kharif": [
@@ -148,6 +150,16 @@
    -0.5726127144160817,
    -0.0016341309966810018,
    0.4940864470490655
+  ],
+  "niger|Kharif": [
+   -0.34948355308481405,
+   -0.07067098693200594,
+   0.31791431210425636
+  ],
+  "sesame|Kharif": [
+   -0.6182623438998546,
+   -0.02418824880149535,
+   0.4059087704609329
   ]
  },
  "price_best_in_backtest": {
@@ -188,7 +200,9 @@
   "sunflower|Rabi": "base_msp",
   "tur|Kharif": "base_msp",
   "urad|Kharif": "base_msp",
-  "wheat|Rabi": "base_hist_ratio_x_msp"
+  "wheat|Rabi": "base_hist_ratio_x_msp",
+  "sesame|Kharif": "base_msp",
+  "niger|Kharif": "base_msp"
  },
  "price_band_log": {
   "bajra|Kharif|base_msp": [
@@ -680,7 +694,29 @@
   "YADGIR|Kharif|tur": 2.7772,
   "YADGIR|Rabi|gram": 2.5147857142857144,
   "YADGIR|Rabi|jowar": 4.506714285714286,
-  "YADGIR|Rabi|sunflower": 2.4227142857142856
+  "YADGIR|Rabi|sunflower": 2.4227142857142856,
+  "BANGALORE RURAL|Kharif|niger": 1.0915294117647059,
+  "BIDAR|Kharif|niger": 0.7557647058823529,
+  "GULBARGA|Kharif|niger": 0.7162941176470587,
+  "HASSAN|Kharif|niger": 0.941529411764706,
+  "KOPPAL|Kharif|niger": 0.7765882352941176,
+  "MANDYA|Kharif|niger": 1.0477058823529413,
+  "MYSORE|Kharif|niger": 1.160705882352941,
+  "TUMKUR|Kharif|niger": 1.1079999999999999,
+  "BAGALKOT|Kharif|sesame": 1.7952941176470587,
+  "BELLARY|Kharif|sesame": 1.3494117647058825,
+  "BIDAR|Kharif|sesame": 1.772529411764706,
+  "CHAMARAJANAGAR|Kharif|sesame": 1.715470588235294,
+  "CHIKMAGALUR|Kharif|sesame": 2.6267058823529412,
+  "CHITRADURGA|Kharif|sesame": 2.507764705882353,
+  "DAVANGERE|Kharif|sesame": 3.228705882352941,
+  "GADAG|Kharif|sesame": 1.7664705882352942,
+  "GULBARGA|Kharif|sesame": 1.6841764705882354,
+  "HASSAN|Kharif|sesame": 2.2469411764705884,
+  "KOPPAL|Kharif|sesame": 1.9907647058823528,
+  "MANDYA|Kharif|sesame": 2.4172352941176474,
+  "MYSORE|Kharif|sesame": 2.692705882352941,
+  "RAICHUR|Kharif|sesame": 0.9596470588235294
  },
  "last_yield": {
   "BAGALKOT|Kharif|bajra": 6.842,
@@ -980,7 +1016,29 @@
   "YADGIR|Kharif|tur": 3.213,
   "YADGIR|Rabi|gram": 2.058,
   "YADGIR|Rabi|jowar": 4.451,
-  "YADGIR|Rabi|sunflower": 4.586
+  "YADGIR|Rabi|sunflower": 4.586,
+  "BANGALORE RURAL|Kharif|niger": 1.07,
+  "BIDAR|Kharif|niger": 1.29,
+  "GULBARGA|Kharif|niger": 1.074,
+  "HASSAN|Kharif|niger": 1.25,
+  "KOPPAL|Kharif|niger": 1.069,
+  "MANDYA|Kharif|niger": 0.799,
+  "MYSORE|Kharif|niger": 1.07,
+  "TUMKUR|Kharif|niger": 0.491,
+  "BAGALKOT|Kharif|sesame": 1.851,
+  "BELLARY|Kharif|sesame": 1.477,
+  "BIDAR|Kharif|sesame": 0.999,
+  "CHAMARAJANAGAR|Kharif|sesame": 0.999,
+  "CHIKMAGALUR|Kharif|sesame": 2.003,
+  "CHITRADURGA|Kharif|sesame": 2.714,
+  "DAVANGERE|Kharif|sesame": 2.449,
+  "GADAG|Kharif|sesame": 2.897,
+  "GULBARGA|Kharif|sesame": 2.08,
+  "HASSAN|Kharif|sesame": 1.98,
+  "KOPPAL|Kharif|sesame": 2.772,
+  "MANDYA|Kharif|sesame": 1.173,
+  "MYSORE|Kharif|sesame": 2.422,
+  "RAICHUR|Kharif|sesame": 0.489
  },
  "last_yield_year": {
   "BAGALKOT|Kharif|bajra": 2024,
@@ -1280,7 +1338,29 @@
   "YADGIR|Kharif|tur": 2024,
   "YADGIR|Rabi|gram": 2023,
   "YADGIR|Rabi|jowar": 2023,
-  "YADGIR|Rabi|sunflower": 2023
+  "YADGIR|Rabi|sunflower": 2023,
+  "BANGALORE RURAL|Kharif|niger": 2014,
+  "BIDAR|Kharif|niger": 2014,
+  "GULBARGA|Kharif|niger": 2014,
+  "HASSAN|Kharif|niger": 2014,
+  "KOPPAL|Kharif|niger": 2014,
+  "MANDYA|Kharif|niger": 2014,
+  "MYSORE|Kharif|niger": 2014,
+  "TUMKUR|Kharif|niger": 2014,
+  "BAGALKOT|Kharif|sesame": 2014,
+  "BELLARY|Kharif|sesame": 2014,
+  "BIDAR|Kharif|sesame": 2014,
+  "CHAMARAJANAGAR|Kharif|sesame": 2014,
+  "CHIKMAGALUR|Kharif|sesame": 2014,
+  "CHITRADURGA|Kharif|sesame": 2014,
+  "DAVANGERE|Kharif|sesame": 2014,
+  "GADAG|Kharif|sesame": 2014,
+  "GULBARGA|Kharif|sesame": 2014,
+  "HASSAN|Kharif|sesame": 2014,
+  "KOPPAL|Kharif|sesame": 2014,
+  "MANDYA|Kharif|sesame": 2014,
+  "MYSORE|Kharif|sesame": 2014,
+  "RAICHUR|Kharif|sesame": 2014
  },
  "train_rows": {
   "yield": 4525,

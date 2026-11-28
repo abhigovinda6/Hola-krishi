@@ -16,6 +16,8 @@ Nothing here is invented. Where an official site couldn't be reached from the bu
 | MSP | RBI Handbook of Statistics Table 23 (foodgrains, 2026 edition) and Table 26 (non-foodgrains); CACP MSP page (jowar, ragi, bajra 2010-11 onward; oilseeds 2022-23 onward); DES MSP statement (Jan 2025); PIB PRID 2177219 | crop years 1997-98 to 2025-26 | Rs/quintal | Copied by hand from the published tables into `msp_all.csv`. Soybean 2012-13 is missing because the source shows "-". |
 | Cost of cultivation | CACP projected A2+FL cost per quintal, all-India: PIB PRID 2131983 (Kharif MS 2025-26), PIB PRID 2177219 (Rabi MS 2026-27) → `costs_cacp.csv`. Historical wheat costs are in `cost_of_production_wheat_all_india.csv` (RAS article Table 5) | 2025-26 | Rs/quintal | **All-India, not Karnataka.** The per-acre cost is approximated as cost/q × district mean yield. Jowar uses the hybrid cost (CACP doesn't compile a Maldandi cost). Rabi maize, groundnut and sunflower use the Kharif cost. |
 
+Sesame and niger were added on 2026-11-28 from the same GitHub APY mirror (1997-2014 only; `add_sesame_niger.py`). MSP and the all-India A2+FL cost for 2025-26 are from PIB PRID 2131986 (sesame Rs 9,846 and Rs 6,564 per quintal; niger Rs 9,537 and Rs 6,358). They are not in the India Data Portal extract bundled here, so their yield history stops at 2014-15. Horse gram is in that mirror but has no MSP in the 22 mandated crops, so it is not priced.
+
 ## Excluded
 - **Crops:**
   - Cotton: DES reports lint bales but mandis quote kapas.

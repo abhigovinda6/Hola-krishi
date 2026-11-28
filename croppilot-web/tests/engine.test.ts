@@ -18,9 +18,9 @@ describe("input validation (zod)", () => {
 });
 
 describe("data bundle", () => {
-  it("has 240 taluks, 14 crops and 298 included combos", () => {
-    expect(DATA.taluks.length).toBe(240); expect(Object.keys(DATA.crops).length).toBe(14);
-    expect(DATA.coverage.filter((c) => c.included).length).toBe(298);
+  it("has 240 taluks, 16 crops and 320 included combos", () => {
+    expect(DATA.taluks.length).toBe(240); expect(Object.keys(DATA.crops).length).toBe(16);
+    expect(DATA.coverage.filter((c) => c.included).length).toBe(320);
   });
   it("every included combo has hist mean yield and an MSP for this year", () => {
     for (const c of DATA.coverage.filter((x) => x.included)) {

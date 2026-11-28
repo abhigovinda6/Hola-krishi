@@ -106,6 +106,16 @@ def test_rabi_wheat_needs_irrigation_on_red_soil(cp):
     assert next(r for r in res if r["crop"] == "wheat")["feasible"] is False
     res, _ = cp.evaluate({**GOOD, "soil_type": "red", "irrigation": "full"})
     assert next(r for r in res if r["crop"] == "wheat")["feasible"] is True
+def test_sesame_and_niger_use_msp_and_district_history(cp):
+    res, ctx = cp.evaluate(dict(taluk="Hassan", season="Kharif", area_acres=2, soil_ph=6.5,
+                                soil_type="red", irrigation="none"))
+    for cid, msp in (("sesame", 9846.0), ("niger", 9537.0)):
+        r = next(x for x in res if x["crop"] == cid)
+        assert r["feasible"], r["reasons"]
+        assert r["yield_method"] == "base_hist_mean" and r["price_method"] == "base_msp"
+        assert r["prices"]["base"] == msp and r["last_yield_year"] <= 2014
+        assert ctx["district"] == "HASSAN"
+
 def test_only_season_crops_listed(cp):
     res, _ = cp.evaluate(GOOD)
     assert all("Rabi" in CROPS[r["crop"]]["seasons"] for r in res)

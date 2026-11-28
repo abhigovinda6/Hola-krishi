@@ -39,7 +39,7 @@ python export_web.py     # writes ONNX, engine.json, and CSVs into ../croppilot-
 
 ## Coverage
 - 30 districts (pre-2018 boundaries) and 240 taluks.
-- 14 crops: paddy, maize, jowar, ragi, bajra, tur, moong, urad, groundnut, soybean, sunflower, gram, wheat, safflower.
+- 16 crops: paddy, maize, jowar, ragi, bajra, tur, moong, urad, groundnut, soybean, sunflower, gram, wheat, safflower, sesame, niger. Sesame and niger yields stop at 2014-15.
 - **285 of 469 district × season × crop combinations** pass the threshold (≥10 yield seasons and ≥1,000 ha mean area). `data/coverage.csv` lists every combination and gives the reason for each exclusion.
 
 ## Layout
