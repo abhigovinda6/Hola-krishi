@@ -7,7 +7,7 @@ threshold in data/coverage.csv are offered.
 import json
 import joblib, numpy as np, pandas as pd
 from croppilot.config import (DATA, MODELS, CROPS, IRR_LEVEL, FARMGATE_DEDUCTION, TRANSPORT_RS_PER_Q,
-                              CURRENT_CROP_YEAR)
+                              CURRENT_CROP_YEAR, yield_district)
 from croppilot.schema import validate_field
 from croppilot.features import season_weather, CROP_CODE, SEASON_CODE, YIELD_FEATURES
 from croppilot.soil_npk import soil_nudge
@@ -37,7 +37,8 @@ class CropPilot:
     # ---------- (1) rules ----------
     def feasibility(self, f, district, season):
         normal = self.normal_weather(district, season)
-        cov = self.cov[(self.cov.district == district) & (self.cov.season == season)].set_index("crop")
+        src = yield_district(district)
+        cov = self.cov[(self.cov.district == src) & (self.cov.season == season)].set_index("crop")
         out = {}
         for c, a in CROPS.items():
             if season not in a["seasons"]:
@@ -69,7 +70,7 @@ class CropPilot:
 
     # ---------- (2) estimates ----------
     def yield_estimate(self, district, season, crop, normal):
-        k = f"{district}|{season}|{crop}"; ck = f"{crop}|{season}"
+        k = f"{yield_district(district)}|{season}|{crop}"; ck = f"{crop}|{season}"
         method = self.meta["yield_method"].get(ck, "base_hist_mean")
         hm, last = self.meta["hist_mean_yield"][k], self.meta["last_yield"][k]
         if method == "model":
@@ -111,13 +112,14 @@ class CropPilot:
             if fe["feasible"]:
                 ys, ym, ypoint = self.yield_estimate(district, season, c, normal)
                 ps, pm, msp = self.price_estimate(c, season)
-                hm = self.meta["hist_mean_yield"][f"{district}|{season}|{c}"]
+                src = yield_district(district)
+                hm = self.meta["hist_mean_yield"][f"{src}|{season}|{c}"]
                 cost = float(self.costs.loc[c, "cost_rs_per_q"]) * hm        # Rs/acre (approximation, see docs)
                 grid = {f"{y}/{p}": ys[y] * self.farmgate(ps[p]) - cost for y in SCEN for p in ("low", "base", "high")}
                 r.update(yields=ys, yield_method=ym, prices=ps, price_method=pm, msp=msp, cost=cost, grid=grid,
                          net_typical=grid["typical/base"], net_worst=min(grid.values()), net_best=max(grid.values()),
-                         last_yield_year=self.meta["last_yield_year"][f"{district}|{season}|{c}"],
-                         price_basis=self.cov[(self.cov.district == district) & (self.cov.season == season)
+                         last_yield_year=self.meta["last_yield_year"][f"{src}|{season}|{c}"],
+                         price_basis=self.cov[(self.cov.district == src) & (self.cov.season == season)
                                               & (self.cov.crop == c)].price_basis.iloc[0])
             res.append(r)
         ok = [r for r in res if r["feasible"]]
@@ -129,6 +131,7 @@ class CropPilot:
             r["score"] = 0.6 * r["net_typical"] + 0.4 * r["net_worst"] + (1500 if CROPS[r["crop"]]["legume"] else 0) + nudge
         ok.sort(key=lambda r: r["score"], reverse=True)
         for i, r in enumerate(ok, 1): r["rank"] = i
-        ctx = dict(taluk=f["taluk"], district=district, market=market, market_method=how, season=season,
-                   normal=normal, field=f, soil_npk="used" if npk_given else "not_provided")
+        ctx = dict(taluk=f["taluk"], district=district, yield_district=yield_district(district),
+                   market=market, market_method=how, season=season, normal=normal, field=f,
+                   soil_npk="used" if npk_given else "not_provided")
         return ok + [r for r in res if not r["feasible"]], ctx

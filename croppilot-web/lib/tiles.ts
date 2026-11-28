@@ -4,6 +4,10 @@ import { formatReasons, type Reason } from "./reasons";
 
 export const TOP_N = 3;
 export const MEDAL = ["🥇", "🥈", "🥉"];
+/** Rank badge. Past the three medals, show the rank so a longer compare list still labels every row. */
+export const medalFor = (i: number) => MEDAL[i] ?? String(i + 1);
+/** Chart height grows with the number of crops so extra rows are not crushed into the fixed 280px box. */
+export const compareChartHeight = (n: number) => Math.max(280, 36 * n + 160);
 export const W_TYPICAL = 0.6, W_WORST = 0.4, PULSE_BONUS = 1500; // must match lib/engine.ts rank()
 
 type R = {
@@ -49,7 +53,7 @@ export function buildTiles(results: R[], alerts: A[], lang: Lang) {
     chips.push({ kind: "info", text: kn ? "pH, ನೀರು, ಮಣ್ಣು, ಬೆಳೆ ಸರದಿ ನಿಯಮಗಳು ಸರಿ" : "Passes pH, water, soil and rotation rules" });
     const next = feas[i + 1];
     return {
-      crop: r.crop, name: name(r), alt: kn ? r.label : r.label_kn, rank: i + 1, medal: MEDAL[i], score: r.score!, legume,
+      crop: r.crop, name: name(r), alt: kn ? r.label : r.label_kn, rank: i + 1, medal: medalFor(i), score: r.score!, legume,
       note: kn
         ? `ಇಳುವರಿ: ${yieldMethodText(r.yield_method!, lang)} (ಜಿಲ್ಲಾ ಮಟ್ಟ, ಇತ್ತೀಚಿನ ದತ್ತಾಂಶ ${r.last_yield_year}). ಬೆಲೆ: ${priceMethodText(r.price_method!, lang)}. ವೆಚ್ಚ: CACP ಅಂದಾಜು.`
         : `Yield from the ${yieldMethodText(r.yield_method!, lang)} (district level, latest data ${r.last_yield_year}). Price from ${priceMethodText(r.price_method!, lang)}. Cost is a CACP-based approximation.`,

@@ -35,6 +35,15 @@ AGMARK_DISTRICT = {"BANGALORE": "BENGALURU URBAN", "CHAMRAJNAGAR": "CHAMARAJANAG
                    "MANGALORE(DAKSHIN KANNAD)": "DAKSHIN KANNAD",
                    "KALBURGI": "GULBARGA", "YADGIRI": "YADGIR"}
 
+# Administrative districts whose DES yield series is still published on a parent district.
+# Vijayanagara was carved out of Bellary in 2021. India Data Portal folds its area and
+# production back into BELLARY, so yields and the cost approximation stay on that series.
+# Weather for the new district is its own NASA POWER point (see districts.csv).
+YIELD_PARENT = {"VIJAYANAGARA": "BELLARY"}
+
+def yield_district(name: str) -> str:
+    return YIELD_PARENT.get(str(name), str(name))
+
 def _split(x):
     return [] if pd.isna(x) or str(x).strip() == "" else [s.strip() for s in str(x).split(";")]
 

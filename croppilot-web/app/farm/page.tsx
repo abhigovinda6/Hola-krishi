@@ -25,6 +25,7 @@ export default function Farm() {
             <button key={s} type="button" className={farm.s === s ? "tile on" : "tile"} onClick={() => update({ s, sel: "" })}>
               <b>{t(s === "Kharif" ? "kharif" : "rabi", lang)}</b><small>{s === "Kharif" ? "Sow Jun–Jul · harvest Oct–Dec" : "Sow Oct–Nov · harvest Feb–Apr"}</small></button>))}
         </fieldset>
+        {opts.yieldFrom[farm.d] && <p className="hint" data-testid="yield-parent">{t("yield_parent", lang).replace("{parent}", opts.yieldFrom[farm.d].charAt(0) + opts.yieldFrom[farm.d].slice(1).toLowerCase())}</p>}
       </div>
       <StepNav back="/" next="/soil" disabled={!farm.t || !farm.s || !farm.a || areaBad} />
     </>

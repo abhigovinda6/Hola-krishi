@@ -8,6 +8,7 @@ const T = {
   nav_about: { en: "Data & methods", kn: "ಮಾಹಿತಿ ಮತ್ತು ವಿಧಾನ" },
   back: { en: "Back", kn: "ಹಿಂದೆ" }, next: { en: "Next", kn: "ಮುಂದೆ" },
   district: { en: "District", kn: "ಜಿಲ್ಲೆ" }, taluk: { en: "Taluk", kn: "ತಾಲ್ಲೂಕು" }, season: { en: "Season", kn: "ಹಂಗಾಮು" },
+  yield_parent: { en: "Yields and costs use the {parent} crop statistics. Rain and temperature are NASA POWER at this district's headquarters.", kn: "ಇಳುವರಿ ಮತ್ತು ವೆಚ್ಚ {parent} ಜಿಲ್ಲೆಯ ಬೆಳೆ ಅಂಕಿಅಂಶ. ಮಳೆ ಮತ್ತು ತಾಪಮಾನ ಈ ಜಿಲ್ಲಾ ಕೇಂದ್ರದ NASA POWER." },
   area: { en: "Field size (acres)", kn: "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ (ಎಕರೆ)" }, kharif: { en: "Kharif · monsoon", kn: "ಮುಂಗಾರು" }, rabi: { en: "Rabi · winter", kn: "ಹಿಂಗಾರು" },
   ph: { en: "Soil pH", kn: "ಮಣ್ಣಿನ pH" }, ph_unknown: { en: "I don't know my pH (assume 7.0)", kn: "pH ಗೊತ್ತಿಲ್ಲ (7.0 ಎಂದು ಊಹಿಸಿ)" },
   npk_title: { en: "Soil test — N, P, K (optional)", kn: "ಮಣ್ಣು ಪರೀಕ್ಷೆ — N, P, K (ಐಚ್ಛಿಕ)" },

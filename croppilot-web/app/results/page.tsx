@@ -17,8 +17,8 @@ export default function Results() {
   return (
     <>
       <PageHead kicker={kn ? "ಹಂತ 3 / 3" : "Step 3 of 3"} title={t("cv_title", lang)} sub={rec ? (kn
-        ? `${rec.ctx.taluk} → ${rec.ctx.district} ಜಿಲ್ಲೆ (ಇಳುವರಿ ಜಿಲ್ಲಾ ಸರಾಸರಿ) · ಬೆಲೆ: ${rec.ctx.market || "MSP ಮಾತ್ರ"} · ಸಾಮಾನ್ಯ ಮುಖ್ಯ ಹಂಗಾಮಿನ ಮಳೆ ${Math.round(rec.ctx.normal.rain_main)} ಮಿಮೀ`
-        : `${rec.ctx.taluk} → ${rec.ctx.district} district (yields are district-level) · prices: ${rec.ctx.market || "MSP only"} · normal main-season rain ${Math.round(rec.ctx.normal.rain_main)} mm`) : ready ? "" : (kn ? "ಮೊದಲು ಹಂತ 1–2 ಮುಗಿಸಿ." : "Finish steps 1–2 first.")} />
+        ? `${rec.ctx.taluk} → ${rec.ctx.district} ಜಿಲ್ಲೆ (${rec.ctx.yield_district !== rec.ctx.district ? `ಇಳುವರಿ ${rec.ctx.yield_district} ಅಂಕಿಅಂಶ` : "ಇಳುವರಿ ಜಿಲ್ಲಾ ಸರಾಸರಿ"}) · ಬೆಲೆ: ${rec.ctx.market || "MSP ಮಾತ್ರ"} · ಸಾಮಾನ್ಯ ಮುಖ್ಯ ಹಂಗಾಮಿನ ಮಳೆ ${Math.round(rec.ctx.normal.rain_main)} ಮಿಮೀ`
+        : `${rec.ctx.taluk} → ${rec.ctx.district} district (${rec.ctx.yield_district !== rec.ctx.district ? `yields use the ${rec.ctx.yield_district} series` : "yields are district-level"}) · prices: ${rec.ctx.market || "MSP only"} · normal main-season rain ${Math.round(rec.ctx.normal.rain_main)} mm`) : ready ? "" : (kn ? "ಮೊದಲು ಹಂತ 1–2 ಮುಗಿಸಿ." : "Finish steps 1–2 first.")} />
       {rec?.ctx.soil_npk === "not_provided" && <p className="muted" data-testid="npk-missing">{t("npk_missing", lang)}</p>}
       {recError && <div className="card error" role="alert"><b>We couldn&apos;t compute this.</b> {recError}</div>}
       {loading && !rec && <div className="card"><div className="skel"><span /><span /><span /></div></div>}

@@ -1,14 +1,16 @@
-"""Build taluk -> APY district -> APMC market mapping.
+"""Build taluk -> planning district -> APMC market mapping.
 Taluk list: Wikipedia "List of taluks of Karnataka" (wikitext via MediaWiki API, cites karnataka.gov.in).
-District names are mapped to the PRE-2020 DES/APY district they belonged to (e.g. Vijayanagara -> BELLARY).
-Market: an AGMARKNET market (from our price data) in the same APY district whose name matches the taluk
-('name match'); otherwise the district market with the most price records ('district main market').
-No geographic distance is computed - this is a documented approximation."""
+Vijayanagara is its own planning district. Its DES yields are still the Bellary series (YIELD_PARENT),
+so its market is chosen from Bellary AGMARKNET rows. Other renamed districts keep their DES spelling.
+Market: an AGMARKNET market whose name matches the taluk ('name match'); otherwise the district market
+with the most price records ('district main market'). No geographic distance is computed."""
 import json, re, urllib.request, difflib
 from pathlib import Path
 import pandas as pd
 H = Path(__file__).resolve().parent
-MOD2APY = {"bagalkote": "BAGALKOT", "ballari": "BELLARY", "vijayanagara": "BELLARY", "belagavi": "BELGAUM",
+# Price rows for a district that has no market file of its own are read from the yield parent.
+PRICE_PARENT = {"VIJAYANAGARA": "BELLARY"}
+MOD2APY = {"bagalkote": "BAGALKOT", "ballari": "BELLARY", "vijayanagara": "VIJAYANAGARA", "belagavi": "BELGAUM",
            "bengaluru rural": "BANGALORE RURAL", "bengaluru urban": "BENGALURU URBAN", "bidar": "BIDAR",
            "vijayapura": "BIJAPUR", "chamarajanagar": "CHAMARAJANAGAR", "chamarajanagara": "CHAMARAJANAGAR",
            "chikkaballapura": "CHIKBALLAPUR", "chikkaballapur": "CHIKBALLAPUR", "chikkamagaluru": "CHIKMAGALUR", "chikkmagaluru": "CHIKMAGALUR", "koppala": "KOPPAL", "raichuru": "RAICHUR",
@@ -47,7 +49,7 @@ def main():
     main_mkt = prices.groupby(["district", "market"]).size().reset_index(name="n").sort_values("n").groupby("district").last().market
     out = []
     for r in t.itertuples():
-        mk = prices[prices.district == r.district].market.unique()
+        mk = prices[prices.district == PRICE_PARENT.get(r.district, r.district)].market.unique()
         m = difflib.get_close_matches(r.taluk.lower(), [x.lower() for x in mk], n=1, cutoff=0.8)
         if m:
             market = next(x for x in mk if x.lower() == m[0]); how = "name match"

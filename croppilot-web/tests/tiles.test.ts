@@ -3,7 +3,7 @@ import { evaluate } from "@/lib/engine";
 import { onnxPredict } from "@/lib/onnx";
 import { buildAlerts } from "@/lib/alerts";
 import { farmToPayload, welcomeTarget, EMPTY, type Farm } from "@/lib/farm";
-import { buildTiles, barPos, TOP_N } from "@/lib/tiles";
+import { buildTiles, barPos, TOP_N, medalFor, compareChartHeight } from "@/lib/tiles";
 import { DATA } from "@/lib/data";
 
 const F: Farm = { ...EMPTY, d: "BIJAPUR", t: "Vijayapura", a: "4", s: "Rabi", ph: "8.1", soil: "deep_black", irr: "none", prev: "jowar" };
@@ -45,4 +45,10 @@ describe("v3 compare view (no crop-picking step)", () => {
     expect(JSON.stringify(tiles)).not.toMatch(/soil health|nutrient/i);
   });
   it("yield bar position", () => { expect(barPos(3.2, 1.8, 5.7)).toBeCloseTo(35.9, 1); expect(barPos(9, 1, 2)).toBe(100); expect(barPos(1, 1, 1)).toBe(50); });
+  it("compare chart and medals keep working as the list grows", () => {
+    expect(compareChartHeight(3)).toBe(280);
+    expect(compareChartHeight(8)).toBeGreaterThan(280);
+    expect(medalFor(0)).toBe("🥇");
+    expect(medalFor(4)).toBe("5");
+  });
 });

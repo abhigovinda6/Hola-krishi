@@ -20,7 +20,20 @@
 2. **Prices.** Go to agmarknet.gov.in → Price & Arrivals → Date-wise. Choose the commodity, Karnataka, and a month, then export. Save the file to `data/incoming/agmarknet/<crop>/` (for example `data/incoming/agmarknet/wheat/2024_03.xlsx`).
 3. Run `python build_data.py && python train.py && python validate.py && pytest -q`.
 4. **New crop.** Add a row to `crops.csv`, add its MSP rows to `data/sources/msp_all.csv`, add a cost row to `data/sources/costs_cacp.csv`, then rebuild.
-5. **New district.** Add a row to `districts.csv` and put its NASA POWER monthly CSV at `data/incoming/weather/power_<district>.csv`. The download URL is in SOURCES.md. Then add its taluks to `taluks.csv`, or rerun `python build_data.py --taluks`.
+5. **New district.** The compare page and the farm dropdown read districts from `taluks.csv` (and, in the web app, from `engine.json`). They are not a fixed list of 30. To add one district without retraining:
+
+   1. Geocode the headquarters with OpenStreetMap Nominatim, the same way as `geocode_districts.py`, and add a row to `districts.csv` (`lat` 11–19, `lon` 73–79).
+   2. Download NASA POWER monthly `PRECTOTCORR,T2M_MAX,T2M_MIN` (community `AG`) for that point, 1997 through the latest weather year. The URL pattern is in SOURCES.md.
+   3. Convert and attach it:
+
+      ```bash
+      python data/sources/import_power_district.py VIJAYANAGARA power.csv \
+        --hq Hosapete --lat 15.2665 --lon 76.3872 \
+        --taluks "Hosapete,Hagaribommanahalli,Harapanahalli,Hoovina Hadagali,Kudligi,Kotturu"
+      ```
+
+      That writes `weather_monthly.csv`, moves the named taluks, copies the three CSVs into `croppilot-web/data/csv/`, and refreshes `engine.json` normals, rain history and the taluk list. The compare chart grows with the number of crops (`compareChartHeight`), so a longer list is not clipped to the old fixed height.
+   4. **Yields and costs.** Do not invent a yield series. If DES / India Data Portal still publishes the district on a parent (Vijayanagara is folded into BELLARY), add the parent to `YIELD_PARENT` in `croppilot/config.py` and leave `yields.csv` alone. Cost stays CACP all-India Rs/q times that parent district's mean yield. If you have a real APY extract for the new district, drop it in `data/incoming/apy/` and run `build_data.py`, then `train.py` so `hist_mean_yield` exists for the new name. A district with no yield parent and no yield rows will not offer crops.
 
 
 ## models/metrics.json (train.py)

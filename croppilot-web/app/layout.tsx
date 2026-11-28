@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${manrope.variable} ${kannada.variable}`}>
       <body>
         <Suspense fallback={<div className="boot">Loading…</div>}>
-          <AppProvider opts={{ byDistrict, crops }}><Shell>{children}</Shell></AppProvider>
+          <AppProvider opts={{ byDistrict, crops, yieldFrom: DATA.district_yield_from ?? {} }}><Shell>{children}</Shell></AppProvider>
         </Suspense>
       </body>
     </html>

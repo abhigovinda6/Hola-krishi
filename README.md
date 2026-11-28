@@ -84,7 +84,7 @@ Nothing in the tables is synthetic except the unused demo under `croppilot/demo_
 | Costs | CACP A2+FL cost per quintal, all-India | the cost year bundled in `data/costs.csv` |
 | Weather | NASA POWER (rain and temperature). IMD gridded rainfall was compared and was slightly worse, so it is not the series the model uses. | 1997–2024 |
 
-Coverage is 30 districts on pre-2018 boundaries, 240 taluks, and 14 crops. A district–season–crop is offered only when it has at least 10 yield seasons and at least 1,000 ha average area.
+Coverage is 31 planning districts and 240 taluks, and 14 crops. Yield statistics are still the 30 pre-2018 DES districts: Vijayanagara (formed from Bellary in 2021) uses the Bellary yield series and its own NASA POWER weather at Hosapete. A district–season–crop is offered only when it has at least 10 yield seasons and at least 1,000 ha average area. Adding another district is described in `croppilot/data/SCHEMAS.md`.
 
 ## Holdout validation
 
