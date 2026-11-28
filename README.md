@@ -4,7 +4,7 @@
 
 That URL is the live demo of the current web app (v3). This repository is the open-source code and data behind it. Pushing here does not change the live Vercel deployment.
 
-Hola Krishi is a crop season planner for farmers in Karnataka. You enter a taluk, the season (Kharif or Rabi), soil pH, soil type, irrigation, and the previous crop. The app then:
+Hola Krishi is a crop season planner for farmers in Karnataka. You enter a taluk, the season (Kharif or Rabi), soil pH, soil type, irrigation, and the previous crop. Nitrogen, phosphorus and potassium from a Soil Health Card are optional: if you leave them blank, the ranking is unchanged; if you enter them, each reading nudges the score by Rs 400 per acre using the Soil Health Card low / medium / high classes. Legumes are not moved by the nitrogen reading, because they fix nitrogen. The app then:
 
 1. **Filters with rules.** It keeps only crops that have enough local data and that fit the field: soil pH, rainfed soil and rainfall or irrigation, and crop rotation.
 2. **Estimates yield and price.** Yield is a district figure. For each crop the app uses whichever method did best in training: a pooled gradient-boosting model, the district historical average, or last season. Price for a recommendation is the Minimum Support Price, or MSP times the historical harvest-price ratio, because the app does not fetch this season's mandi prices live.

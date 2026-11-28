@@ -10,7 +10,7 @@ type R = {
   crop: string; label: string; label_kn: string; feasible: boolean; reasons: string[]; rank?: number; score?: number;
   yields?: { bad: number; typical: number; good: number }; yield_method?: string; last_yield_year?: number;
   prices?: { low: number; base: number; high: number }; price_method?: string; msp?: number; cost?: number;
-  net_typical?: number; net_worst?: number; net_best?: number;
+  net_typical?: number; net_worst?: number; net_best?: number; soil_nudge?: number;
 };
 type A = { id: string; kind: string; severity: string; title: string; body: string };
 
@@ -29,7 +29,7 @@ export interface Tile {
   note: string; yields: { bad: number; typical: number; good: number }; latestYear?: number;
   price: number; priceLow: number; priceHigh: number; priceSource: string; msp: number; cost: number;
   typical: number; worst: number; best: number;
-  why: { typicalPart: number; worstPart: number; bonus: number; vsNext?: { name: string; gap: number } };
+  why: { typicalPart: number; worstPart: number; bonus: number; soil: number; vsNext?: { name: string; gap: number } };
   chips: { kind: "warn" | "good" | "info"; text: string }[];
 }
 
@@ -38,12 +38,14 @@ export function buildTiles(results: R[], alerts: A[], lang: Lang) {
   const feas = results.filter((r) => r.feasible).sort((a, b) => a.rank! - b.rank!);
   const name = (r: R) => (kn ? r.label_kn : r.label);
   const tiles: Tile[] = feas.slice(0, TOP_N).map((r, i) => {
-    const bonus = Math.round(r.score! - W_TYPICAL * r.net_typical! - W_WORST * r.net_worst!) || 0; // engine's pulse bonus (0 or 1500)
+    const soil = Math.round(r.soil_nudge ?? 0);
+    const bonus = Math.round(r.score! - W_TYPICAL * r.net_typical! - W_WORST * r.net_worst! - soil) || 0; // engine's pulse bonus (0 or 1500)
     const legume = bonus > 0;
     const chips: Tile["chips"] = [];
     for (const a of alerts) if (a.kind === "rain" && a.title.startsWith(r.label)) chips.push({ kind: "warn", text: kn ? "ಸಂಗ್ರಹಿತ ಮಣ್ಣಿನ ತೇವಾಂಶದ ಮೇಲೆ ಅವಲಂಬನೆ" : "Relies on stored soil moisture" });
     if (r.net_worst! < 0) chips.push({ kind: "warn", text: kn ? "ಕೆಟ್ಟ ವರ್ಷದಲ್ಲಿ ನಷ್ಟ ಸಾಧ್ಯ" : "Can lose money in a bad year" });
     if (legume) chips.push({ kind: "good", text: kn ? "ದ್ವಿದಳ: ಮುಂದಿನ ಬೆಳೆಗೆ ಸಾರಜನಕ" : "Pulse: leaves nitrogen for the next crop" });
+    if (soil) chips.push({ kind: soil < 0 ? "warn" : "good", text: kn ? `NPK ಪರೀಕ್ಷೆ ${soil > 0 ? "+" : "−"}₹${Math.abs(soil).toLocaleString("en-IN")}/ಎಕರೆ` : `NPK test ${soil > 0 ? "+" : "−"}₹${Math.abs(soil).toLocaleString("en-IN")}/acre` });
     chips.push({ kind: "info", text: kn ? "pH, ನೀರು, ಮಣ್ಣು, ಬೆಳೆ ಸರದಿ ನಿಯಮಗಳು ಸರಿ" : "Passes pH, water, soil and rotation rules" });
     const next = feas[i + 1];
     return {
@@ -54,7 +56,7 @@ export function buildTiles(results: R[], alerts: A[], lang: Lang) {
       yields: r.yields!, latestYear: r.last_yield_year, price: r.prices!.base, priceLow: r.prices!.low, priceHigh: r.prices!.high,
       priceSource: priceMethodText(r.price_method!, lang), msp: r.msp!, cost: r.cost!,
       typical: r.net_typical!, worst: r.net_worst!, best: r.net_best!,
-      why: { typicalPart: W_TYPICAL * r.net_typical!, worstPart: W_WORST * r.net_worst!, bonus,
+      why: { typicalPart: W_TYPICAL * r.net_typical!, worstPart: W_WORST * r.net_worst!, bonus, soil,
              vsNext: next ? { name: name(next), gap: r.score! - next.score! } : undefined },
       chips,
     };

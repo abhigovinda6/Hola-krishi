@@ -23,6 +23,10 @@ export const FieldProfile = z.object({
     return ["", "none", "fallow"].includes(s) ? null : s;
   }, z.string().nullable().refine((v) => v === null || CROP_IDS.includes(v) || EXTRA_PREV.includes(v),
       { message: `unknown crop; allowed: ${CROP_IDS.join(", ")}, cotton, sugarcane, other, fallow` })).default(null),
+  // Optional Soil Health Card readings (kg/ha). Omitted -> ranking is unchanged.
+  n_kg_ha: z.number().gte(0).lte(2000).nullable().optional(),
+  p_kg_ha: z.number().gte(0).lte(400).nullable().optional(),
+  k_kg_ha: z.number().gte(0).lte(2000).nullable().optional(),
 });
 export type Field = z.infer<typeof FieldProfile>;
 

@@ -3,6 +3,7 @@
 // The yield model is injected as `predict` so the engine stays pure and testable (ONNX on the server, mock in tests).
 import { DATA, type Season, type Normal, type Irrigation } from "./data";
 import { validateField, type Field } from "./schema";
+import { soilNudge } from "./soil_npk";
 
 export type Predict = (features: number[]) => Promise<number>;
 const SCEN = ["bad", "typical", "good"] as const;
@@ -14,8 +15,9 @@ export interface CropResult {
   prices?: Record<(typeof PSCEN)[number], number>; price_method?: string; msp?: number; cost?: number;
   grid?: Record<string, number>; net_typical?: number; net_worst?: number; net_best?: number;
   last_yield_year?: number; price_basis?: string; score?: number; rank?: number;
+  soil_nudge?: number; soil_notes?: string[];
 }
-export interface Context { taluk: string; district: string; market: string; market_method: string; season: Season; normal: Normal; field: Field }
+export interface Context { taluk: string; district: string; market: string; market_method: string; season: Season; normal: Normal; field: Field; soil_npk: "used" | "not_provided" }
 
 export function locate(taluk: string) {
   const r = DATA.taluks.find((t) => t.taluk === taluk)!;
@@ -115,9 +117,15 @@ export async function evaluate(input: unknown, predict: Predict): Promise<{ resu
     res.push(r);
   }
   const ok = res.filter((r) => r.feasible);
-  for (const r of ok) r.score = 0.6 * r.net_typical! + 0.4 * r.net_worst! + (DATA.crops[r.crop].legume ? 1500 : 0);
+  const npkGiven = f.n_kg_ha != null || f.p_kg_ha != null || f.k_kg_ha != null;
+  for (const r of ok) {
+    const soil = soilNudge(DATA.crops[r.crop].legume, f.n_kg_ha, f.p_kg_ha, f.k_kg_ha);
+    r.soil_nudge = soil.rupees;
+    r.soil_notes = soil.notes;
+    r.score = 0.6 * r.net_typical! + 0.4 * r.net_worst! + (DATA.crops[r.crop].legume ? 1500 : 0) + soil.rupees;
+  }
   ok.sort((x, y) => y.score! - x.score!);
   ok.forEach((r, i) => (r.rank = i + 1));
   return { results: [...ok, ...res.filter((r) => !r.feasible)],
-           ctx: { taluk: f.taluk, district, market, market_method: how, season, normal, field: f } };
+           ctx: { taluk: f.taluk, district, market, market_method: how, season, normal, field: f, soil_npk: npkGiven ? "used" : "not_provided" } };
 }
