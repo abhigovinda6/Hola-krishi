@@ -1655,15 +1655,15 @@
 "crop": "gram",
 "feasible": true,
 "rank": 2,
-"net_typical": 5547.184358097407,
-"net_worst": -3847.2536669425954,
+"net_typical": 6250.955081138096,
+"net_worst": -3992.03645970095,
 "yields": {
 "bad": 1.0586929324816918,
 "typical": 2.5326881620897526,
 "good": 3.702425958531249
 },
 "yield_method": "base_hist_mean",
-"price_base": 5875.0
+"price_base": 6167.5
 },
 {
 "crop": "maize",
@@ -1731,65 +1731,37 @@
 "district": "RAICHUR",
 "results": [
 {
-"crop": "groundnut",
-"feasible": true,
-"rank": 1,
-"net_typical": 10093.200446837667,
-"net_worst": -3979.8640261321525,
-"yields": {
-"bad": 2.248046499910585,
-"typical": 3.6458507981481074,
-"good": 6.067179178749463
-},
-"yield_method": "model",
-"price_base": 7263.0
-},
-{
 "crop": "tur",
 "feasible": true,
-"rank": 2,
-"net_typical": 8184.419489368205,
-"net_worst": -2391.575228278026,
+"rank": 1,
+"net_typical": 6453.12187687627,
+"net_worst": -3438.067927657531,
 "yields": {
 "bad": 1.280580693755321,
 "typical": 2.20125442621717,
 "good": 3.8578426844352696
 },
 "yield_method": "model",
-"price_base": 8000.0
+"price_base": 7172.1
 },
 {
 "crop": "bajra",
 "feasible": true,
-"rank": 3,
-"net_typical": 7235.198145412524,
-"net_worst": -435.2341052110669,
+"rank": 2,
+"net_typical": 5570.649445528371,
+"net_worst": -857.8291229480528,
 "yields": {
 "bad": 3.0379740006182083,
 "typical": 5.153401547628953,
 "good": 9.293512966812424
 },
 "yield_method": "base_last_season",
-"price_base": 2775.0
-},
-{
-"crop": "sunflower",
-"feasible": true,
-"rank": 4,
-"net_typical": 5926.846132933817,
-"net_worst": -4928.443473544538,
-"yields": {
-"bad": 1.387252184594689,
-"typical": 2.3885231403719085,
-"good": 3.4263705083504874
-},
-"yield_method": "base_hist_mean",
-"price_base": 7721.0
+"price_base": 2435.0
 },
 {
 "crop": "moong",
 "feasible": true,
-"rank": 5,
+"rank": 3,
 "net_typical": 2199.667356423388,
 "net_worst": -4036.3786176932244,
 "yields": {
@@ -1801,18 +1773,46 @@
 "price_base": 8768.0
 },
 {
+"crop": "groundnut",
+"feasible": true,
+"rank": 4,
+"net_typical": 2854.3636871146027,
+"net_worst": -6947.448929606006,
+"yields": {
+"bad": 2.248046499910585,
+"typical": 3.6458507981481074,
+"good": 6.067179178749463
+},
+"yield_method": "model",
+"price_base": 5173.0
+},
+{
 "crop": "jowar",
 "feasible": true,
-"rank": 6,
-"net_typical": 4129.39075671351,
-"net_worst": -5510.493210501395,
+"rank": 5,
+"net_typical": 3023.3162409739343,
+"net_worst": -5623.215787670301,
 "yields": {
 "bad": 2.594919312029485,
 "typical": 4.469439400907467,
 "good": 6.4816722567420415
 },
 "yield_method": "base_hist_mean",
-"price_base": 3699.0
+"price_base": 3438.5
+},
+{
+"crop": "sunflower",
+"feasible": true,
+"rank": 6,
+"net_typical": 1229.3615579957896,
+"net_worst": -6119.546346918597,
+"yields": {
+"bad": 1.387252184594689,
+"typical": 2.3885231403719085,
+"good": 3.4263705083504874
+},
+"yield_method": "base_hist_mean",
+"price_base": 5650.8
 },
 {
 "crop": "paddy",
@@ -3262,29 +3262,29 @@
 "crop": "paddy",
 "feasible": true,
 "rank": 1,
-"net_typical": 12622.690433487809,
-"net_worst": 3519.571824837607,
+"net_typical": 12002.718651370458,
+"net_worst": 3647.4655357977463,
 "yields": {
 "bad": 11.056312967692916,
 "typical": 13.561585300796013,
 "good": 17.63898719723283
 },
 "yield_method": "model",
-"price_base": 2422.4213561274946
+"price_base": 2374.3
 },
 {
 "crop": "maize",
 "feasible": true,
 "rank": 2,
-"net_typical": 12378.765744630706,
-"net_worst": -4003.9894637623547,
+"net_typical": 9973.831279934788,
+"net_worst": -5450.470151167301,
 "yields": {
 "bad": 9.65460579706408,
 "typical": 14.979348892531384,
 "good": 20.387430106954408
 },
 "yield_method": "model",
-"price_base": 2400.0
+"price_base": 2231.0
 },
 {
 "crop": "jowar",
@@ -4887,46 +4887,46 @@
 "price_base": 8000.0
 },
 {
-"crop": "ragi",
-"feasible": true,
-"rank": 2,
-"net_typical": 8940.696612261312,
-"net_worst": -6247.978159137943,
-"yields": {
-"bad": 3.6319288726064403,
-"typical": 5.80612472691108,
-"good": 7.555946540298194
-},
-"yield_method": "model",
-"price_base": 4886.0
-},
-{
 "crop": "sunflower",
 "feasible": true,
-"rank": 3,
-"net_typical": 6655.552687234753,
-"net_worst": -5534.396282360888,
+"rank": 2,
+"net_typical": 2199.720343386951,
+"net_worst": -6525.455598278382,
 "yields": {
 "bad": 1.5578150331500369,
 "typical": 2.6821923918506694,
 "good": 3.8476432377072203
 },
 "yield_method": "base_hist_mean",
-"price_base": 7721.0
+"price_base": 5972.3
+},
+{
+"crop": "ragi",
+"feasible": true,
+"rank": 3,
+"net_typical": 1596.384292073315,
+"net_worst": -8969.689909949102,
+"yields": {
+"bad": 3.6319288726064403,
+"typical": 5.80612472691108,
+"good": 7.555946540298194
+},
+"yield_method": "model",
+"price_base": 3554.5
 },
 {
 "crop": "jowar",
 "feasible": true,
 "rank": 4,
-"net_typical": 7381.422264602337,
-"net_worst": -9850.188482842337,
+"net_typical": 1638.9743510825501,
+"net_worst": -11562.859291159619,
 "yields": {
 "bad": 4.63850391332435,
 "typical": 7.989270439110966,
 "good": 11.586203080923472
 },
 "yield_method": "base_hist_mean",
-"price_base": 3699.0
+"price_base": 2942.4
 },
 {
 "crop": "paddy",
@@ -5259,15 +5259,15 @@
 "crop": "wheat",
 "feasible": true,
 "rank": 1,
-"net_typical": 13171.99628796292,
-"net_worst": 2464.2882992019713,
+"net_typical": 9897.333320295867,
+"net_worst": 1930.4771839890782,
 "yields": {
 "bad": 3.472290635098818,
 "typical": 6.145948504551349,
 "good": 10.089685486083159
 },
 "yield_method": "base_last_season",
-"price_base": 3337.25950730358
+"price_base": 2776.4
 },
 {
 "crop": "sunflower",

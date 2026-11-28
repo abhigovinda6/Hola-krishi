@@ -7,7 +7,7 @@ import { GridChart } from "@/components/LazyCharts";
 import AiSummary from "@/components/AiSummary";
 
 const inr = (x: number) => "₹" + Math.round(x).toLocaleString("en-IN");
-const M: Record<string, string> = { model: "ML model (weather + last season), which won the backtest for this crop", base_hist_mean: "district historical average (it beat the ML model in the backtest)", base_last_season: "last reported season (it beat the ML model in the backtest)", base_msp: "MSP 2025-26", base_hist_ratio_x_msp: "MSP × historical harvest-price/MSP ratio" };
+const M: Record<string, string> = { model: "ML model (weather + last season), which won the backtest for this crop", base_hist_mean: "district historical average (it beat the ML model in the backtest)", base_last_season: "last reported season (it beat the ML model in the backtest)", base_msp: "MSP 2025-26", base_hist_ratio_x_msp: "MSP × historical harvest-price/MSP ratio", mandi_model: "sowing-month mandi price passed through the price model" };
 
 export default function CropDetail() {
   const { id } = useParams<{ id: string }>();

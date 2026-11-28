@@ -22,6 +22,8 @@ class CropPilot:
         self.taluks = pd.read_csv(DATA / "taluks.csv")
         self.msp = pd.read_csv(DATA / "msp.csv").set_index(["crop", "crop_year"]).msp_rs_q
         self.costs = pd.read_csv(DATA / "costs.csv").set_index("crop")
+        q = pd.read_csv(DATA / "sowing_quotes.csv")
+        self.quotes = {(r.crop, r.season, r.market): r for r in q.itertuples()}
         w = pd.read_csv(DATA / "weather_monthly.csv")
         self.sw = season_weather(w, self.meta["rain_source"])
 
@@ -82,19 +84,27 @@ class CropPilot:
         b = self.meta["yield_band_log"].get(ck, [-0.3, 0, 0.3])
         return {s: point * float(np.exp(b[i])) for i, s in enumerate(SCEN)}, method, point
 
-    def price_estimate(self, crop, season):
+    def price_estimate(self, crop, season, market=""):
         key = CROPS[crop]["msp_key"][season]
         msp = float(self.msp[(key, CURRENT_CROP_YEAR)])
         ck = f"{crop}|{season}"
-        method = self.meta["price_method_used"].get(ck, "base_msp")
-        if method == "base_hist_ratio_x_msp":
-            point = msp * float(np.exp(self.meta["hist_harvest_to_msp_logratio"][ck]))
+        hit = self.quotes.get((crop, season, market))
+        if hit is not None:
+            # Sowing-month mandi quote for this market, passed through the trained price model.
+            point, method, feed = float(hit.model_price_rs_q), "mandi_model", "mandi_sowing"
+            band = self.meta["price_band_log"].get(f"{ck}|model") or self.meta["price_band_log"]["ALL|base_msp"]
         else:
-            point = msp
-        band = self.meta["price_band_log"].get(f"{ck}|{method}") or self.meta["price_band_log"]["ALL|base_msp"]
+            method = self.meta["price_method_used"].get(ck, "base_msp")
+            feed = "msp_fallback"
+            if method == "base_hist_ratio_x_msp":
+                point = msp * float(np.exp(self.meta["hist_harvest_to_msp_logratio"][ck]))
+            else:
+                point = msp
+            band = self.meta["price_band_log"].get(f"{ck}|{method}") or self.meta["price_band_log"]["ALL|base_msp"]
         prices = {s: point * float(np.exp(band[i])) for i, s in enumerate(["low", "base", "high"])}
         prices["base"] = point   # base = point estimate; low/high = 10th/90th pct of held-out errors
-        return prices, method, msp
+        sow = float(hit.sow_price_rs_q) if hit is not None else None
+        return prices, method, msp, feed, sow
 
     @staticmethod
     def farmgate(p):
@@ -111,12 +121,13 @@ class CropPilot:
             r = dict(crop=c, label=CROPS[c]["label"], label_kn=CROPS[c]["label_kn"], **fe)
             if fe["feasible"]:
                 ys, ym, ypoint = self.yield_estimate(district, season, c, normal)
-                ps, pm, msp = self.price_estimate(c, season)
+                ps, pm, msp, feed, sow = self.price_estimate(c, season, market)
                 src = yield_district(district)
                 hm = self.meta["hist_mean_yield"][f"{src}|{season}|{c}"]
                 cost = float(self.costs.loc[c, "cost_rs_per_q"]) * hm        # Rs/acre (approximation, see docs)
                 grid = {f"{y}/{p}": ys[y] * self.farmgate(ps[p]) - cost for y in SCEN for p in ("low", "base", "high")}
-                r.update(yields=ys, yield_method=ym, prices=ps, price_method=pm, msp=msp, cost=cost, grid=grid,
+                r.update(yields=ys, yield_method=ym, prices=ps, price_method=pm, price_feed=feed, sow_price=sow,
+                         msp=msp, cost=cost, grid=grid,
                          net_typical=grid["typical/base"], net_worst=min(grid.values()), net_best=max(grid.values()),
                          last_yield_year=self.meta["last_yield_year"][f"{src}|{season}|{c}"],
                          price_basis=self.cov[(self.cov.district == src) & (self.cov.season == season)
