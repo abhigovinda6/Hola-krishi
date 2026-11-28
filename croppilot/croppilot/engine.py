@@ -10,6 +10,7 @@ from croppilot.config import (DATA, MODELS, CROPS, IRR_LEVEL, FARMGATE_DEDUCTION
                               CURRENT_CROP_YEAR)
 from croppilot.schema import validate_field
 from croppilot.features import season_weather, CROP_CODE, SEASON_CODE, YIELD_FEATURES
+from croppilot.soil_npk import soil_nudge
 
 SCEN = ["bad", "typical", "good"]           # band quantiles 10 / 50 / 90 of held-out errors
 
@@ -120,10 +121,14 @@ class CropPilot:
                                               & (self.cov.crop == c)].price_basis.iloc[0])
             res.append(r)
         ok = [r for r in res if r["feasible"]]
+        npk_given = any(f.get(k) is not None for k in ("n_kg_ha", "p_kg_ha", "k_kg_ha"))
         for r in ok:
-            r["score"] = 0.6 * r["net_typical"] + 0.4 * r["net_worst"] + (1500 if CROPS[r["crop"]]["legume"] else 0)
+            nudge, notes = soil_nudge(CROPS[r["crop"]]["legume"], f.get("n_kg_ha"), f.get("p_kg_ha"), f.get("k_kg_ha"))
+            r["soil_nudge"] = nudge
+            r["soil_notes"] = notes
+            r["score"] = 0.6 * r["net_typical"] + 0.4 * r["net_worst"] + (1500 if CROPS[r["crop"]]["legume"] else 0) + nudge
         ok.sort(key=lambda r: r["score"], reverse=True)
         for i, r in enumerate(ok, 1): r["rank"] = i
         ctx = dict(taluk=f["taluk"], district=district, market=market, market_method=how, season=season,
-                   normal=normal, field=f)
+                   normal=normal, field=f, soil_npk="used" if npk_given else "not_provided")
         return ok + [r for r in res if not r["feasible"]], ctx

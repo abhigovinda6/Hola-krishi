@@ -17,6 +17,10 @@ class FieldProfile(BaseModel):
     soil_type: Literal["deep_black", "medium_black", "shallow_black", "red"]
     irrigation: Literal["none", "protective", "full"]
     previous_crop: Optional[str] = None
+    # Optional Soil Health Card readings (kg/ha). Omitted -> ranking is unchanged.
+    n_kg_ha: Optional[float] = None
+    p_kg_ha: Optional[float] = None
+    k_kg_ha: Optional[float] = None
 
     @field_validator("taluk")
     @classmethod
@@ -35,6 +39,24 @@ class FieldProfile(BaseModel):
         if v not in CROPS and v not in ("cotton", "sugarcane", "other"):
             raise ValueError(f"unknown crop '{v}'; allowed: {list(CROPS)} + cotton, sugarcane, other, fallow")
         return v
+
+    @field_validator("n_kg_ha", "k_kg_ha")
+    @classmethod
+    def _nk(cls, v):
+        if v is None:
+            return None
+        if not 0 <= float(v) <= 2000:
+            raise ValueError("must be between 0 and 2000 kg/ha")
+        return float(v)
+
+    @field_validator("p_kg_ha")
+    @classmethod
+    def _p(cls, v):
+        if v is None:
+            return None
+        if not 0 <= float(v) <= 400:
+            raise ValueError("must be between 0 and 400 kg/ha")
+        return float(v)
 
 def validate_field(d: dict) -> dict:
     try:

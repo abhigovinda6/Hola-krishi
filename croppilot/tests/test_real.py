@@ -77,6 +77,38 @@ def test_only_season_crops_listed(cp):
     res, _ = cp.evaluate(GOOD)
     assert all("Rabi" in CROPS[r["crop"]]["seasons"] for r in res)
 
+def test_blank_npk_does_not_change_score(cp):
+    res, ctx = cp.evaluate(GOOD)
+    assert ctx["soil_npk"] == "not_provided"
+    for r in res:
+        if r["feasible"]:
+            pulse = 1500 if CROPS[r["crop"]]["legume"] else 0
+            assert r["soil_nudge"] == 0
+            assert abs(r["score"] - (0.6 * r["net_typical"] + 0.4 * r["net_worst"] + pulse)) < 1e-6
+
+def test_low_nitrogen_nudges_sunflower_not_a_legume(cp):
+    from croppilot.soil_npk import soil_nudge
+    assert soil_nudge(False, 200, 15, 200)[0] == -400
+    assert soil_nudge(True, 200, 15, 200)[0] == 0  # gram/tur fix nitrogen; P and K are medium
+    assert soil_nudge(False, 700, 40, 400)[0] == 1200
+    assert soil_nudge(False, None, None, None)[0] == 0
+    plain, _ = cp.evaluate(GOOD)
+    fed, ctx = cp.evaluate({**GOOD, "n_kg_ha": 200, "p_kg_ha": 15, "k_kg_ha": 200})
+    assert ctx["soil_npk"] == "used"
+    base = {r["crop"]: r for r in plain if r["feasible"]}
+    for r in fed:
+        if not r["feasible"]:
+            continue
+        expect = -400 if not CROPS[r["crop"]]["legume"] else 0
+        assert r["soil_nudge"] == expect
+        assert abs(r["score"] - (base[r["crop"]]["score"] + expect)) < 1e-6
+
+def test_npk_out_of_range_rejected():
+    with pytest.raises(ValueError, match="n_kg_ha"):
+        validate_field({**GOOD, "n_kg_ha": 5000})
+    with pytest.raises(ValueError, match="p_kg_ha"):
+        validate_field({**GOOD, "p_kg_ha": -1})
+
 # ---- (5) fixed time holdout / leakage ----
 def test_holdout_split_is_disjoint():
     m = json.loads((MODELS / "metrics.json").read_text()); s = m["split"]

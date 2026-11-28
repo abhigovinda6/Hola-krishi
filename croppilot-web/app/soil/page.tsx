@@ -9,6 +9,8 @@ const IRR: [string, string, string][] = [["none", "Rainfed only", "No irrigation
 export default function Soil() {
   const { farm, update, opts, lang } = useApp();
   const phBad = farm.ph !== "" && !(Number(farm.ph) >= 3.5 && Number(farm.ph) <= 10);
+  const inRange = (s: string, hi: number) => s === "" || (Number(s) >= 0 && Number(s) <= hi && !Number.isNaN(Number(s)));
+  const npkBad = !inRange(farm.n, 2000) || !inRange(farm.p, 400) || !inRange(farm.k, 2000);
   return (
     <>
       <PageHead kicker={lang === "kn" ? "ಹಂತ 2 / 3" : "Step 2 of 3"} title={lang === "kn" ? "ಮಣ್ಣು ಮತ್ತು ನೀರು" : "Soil and water"} sub="These decide which crops can grow here at all." />
@@ -24,8 +26,17 @@ export default function Soil() {
             <option value="fallow">Fallow / none</option>{opts.crops.map((c) => <option key={c.id} value={c.id}>{lang === "kn" ? c.label_kn : c.label}</option>)}
             <option value="cotton">Cotton</option><option value="sugarcane">Sugarcane</option><option value="other">Other</option></select></label>
         </div>
+        <fieldset><legend>{t("npk_title", lang)}</legend>
+          <p className="hint">{t("npk_hint", lang)}</p>
+          <div className="fgrid">
+            <label>{t("npk_n", lang)}<input name="n_kg_ha" type="number" min="0" max="2000" step="1" placeholder="e.g. 250" value={farm.n} onChange={(e) => update({ n: e.target.value, sel: "" })} aria-invalid={!inRange(farm.n, 2000)} /></label>
+            <label>{t("npk_p", lang)}<input name="p_kg_ha" type="number" min="0" max="400" step="0.1" placeholder="e.g. 12" value={farm.p} onChange={(e) => update({ p: e.target.value, sel: "" })} aria-invalid={!inRange(farm.p, 400)} /></label>
+            <label>{t("npk_k", lang)}<input name="k_kg_ha" type="number" min="0" max="2000" step="1" placeholder="e.g. 180" value={farm.k} onChange={(e) => update({ k: e.target.value, sel: "" })} aria-invalid={!inRange(farm.k, 2000)} /></label>
+          </div>
+          {npkBad && <em className="ferr">{t("npk_range", lang)} N and K 0–2000, P 0–400.</em>}
+        </fieldset>
       </div>
-      <StepNav back="/farm" next="/results" nextLabel="Compare" disabled={!farm.soil || !farm.irr || phBad} />
+      <StepNav back="/farm" next="/results" nextLabel="Compare" disabled={!farm.soil || !farm.irr || phBad || npkBad} />
     </>
   );
 }

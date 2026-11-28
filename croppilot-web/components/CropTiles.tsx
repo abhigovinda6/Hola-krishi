@@ -35,7 +35,7 @@ export default function CropTiles({ results, alerts, lang, q }: { results: any[]
         <ul className="tchips">{x.chips.map((c, i) => <li key={i} className={`chip k-${c.kind}`}>{c.kind === "warn" ? "⚠ " : c.kind === "good" ? "✓ " : ""}{c.text}</li>)}</ul>
 
         <details className="why"><summary>{t("cv_why", lang)}</summary>
-          <p>{kn ? "ಅಂಕ" : "Score"} = {W_TYPICAL} × {inr(x.typical)} + {W_WORST} × {inr(x.worst)}{x.why.bonus ? ` + ${inr(x.why.bonus)} ${kn ? "ದ್ವಿದಳ ಬೋನಸ್" : "pulse bonus"}` : ""} = <b>{inr(x.score)}</b></p>
+          <p>{kn ? "ಅಂಕ" : "Score"} = {W_TYPICAL} × {inr(x.typical)} + {W_WORST} × {inr(x.worst)}{x.why.bonus ? ` + ${inr(x.why.bonus)} ${kn ? "ದ್ವಿದಳ ಬೋನಸ್" : "pulse bonus"}` : ""}{x.why.soil ? ` ${x.why.soil > 0 ? "+" : "−"} ${inr(Math.abs(x.why.soil))} NPK` : ""} = <b>{inr(x.score)}</b></p>
           <p className="muted">{kn ? "ಸಾಮಾನ್ಯ ವರ್ಷದ ಲಾಭಕ್ಕೆ ಹೆಚ್ಚು ತೂಕ, ಕೆಟ್ಟ ವರ್ಷದ ನಷ್ಟದಿಂದ ರಕ್ಷಣೆ." : "Typical profit counts most; the worst case protects against a bad year."}
             {x.why.vsNext && (kn ? ` ${x.why.vsNext.name}ಗಿಂತ ${inr(x.why.vsNext.gap)} ಹೆಚ್ಚು.` : ` ${inr(x.why.vsNext.gap)} ahead of ${x.why.vsNext.name}.`)}</p>
         </details>
