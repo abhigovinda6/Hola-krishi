@@ -26,6 +26,26 @@ def test_yields_are_real_and_multi_district():
     assert y.district.nunique() >= 25 and y.crop.nunique() >= 10 and set(y.season) == {"Kharif", "Rabi"}
 def test_every_taluk_maps_to_district():
     t = pd.read_csv(DATA / "taluks.csv"); assert t.district.notna().all() and len(t) >= 200
+
+def test_vijayanagara_uses_its_own_weather_and_bellary_yields(cp):
+    from croppilot.config import yield_district
+    assert yield_district("VIJAYANAGARA") == "BELLARY"
+    w = pd.read_csv(DATA / "weather_monthly.csv")
+    assert set(w[w.district == "VIJAYANAGARA"].year) >= set(range(1997, 2025))
+    res_h, ctx_h = cp.evaluate(dict(taluk="Hosapete", season="Kharif", area_acres=2, soil_ph=7.0,
+                                    soil_type="red", irrigation="full"))
+    res_b, ctx_b = cp.evaluate(dict(taluk="Ballari", season="Kharif", area_acres=2, soil_ph=7.0,
+                                    soil_type="red", irrigation="full"))
+    assert ctx_h["district"] == "VIJAYANAGARA" and ctx_h["yield_district"] == "BELLARY"
+    assert ctx_b["district"] == "BELLARY"
+    assert abs(ctx_h["normal"]["rain_main"] - ctx_b["normal"]["rain_main"]) > 5
+    by_h = {r["crop"]: r for r in res_h}
+    by_b = {r["crop"]: r for r in res_b}
+    # historical-average crops share Bellary's yield; the weather enters only the model crops
+    assert by_h["jowar"]["yield_method"] == "base_hist_mean"
+    assert abs(by_h["jowar"]["yields"]["typical"] - by_b["jowar"]["yields"]["typical"]) < 1e-9
+    assert by_h["maize"]["yield_method"] == "model"
+    assert abs(by_h["maize"]["yields"]["typical"] - by_b["maize"]["yields"]["typical"]) > 1e-6
 def test_apy_official_format_converter(tmp_path):
     f = tmp_path / "apy.csv"
     pd.DataFrame({"State": ["Karnataka"] * 2, "District": ["1. BIJAPUR", "BIJAPUR"], "Crop": ["Wheat", "Gram"],

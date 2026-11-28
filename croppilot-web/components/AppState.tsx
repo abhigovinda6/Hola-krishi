@@ -9,7 +9,7 @@ import { savedFarm, EMPTY, farmToQs, qsToFarm, farmReady, farmToPayload, type Fa
 export * from "@/lib/farm";
 export const LS = "holakrishi.farm.v2", LS_LANG = "holakrishi.lang", LS_READ = "holakrishi.alerts.read", LS_SEEN = "holakrishi.alerts.seen", LS_BROWSER = "holakrishi.browser";
 
-export type Options = { byDistrict: Record<string, string[]>; crops: { id: string; label: string; label_kn: string }[] };
+export type Options = { byDistrict: Record<string, string[]>; crops: { id: string; label: string; label_kn: string }[]; yieldFrom: Record<string, string> };
 export interface Alert { id: string; kind: string; severity: "info" | "warn" | "action"; title: string; body: string; href?: string }
 type Rec = { ctx: any; results: any[]; explanations: Record<string, string>; alerts: Alert[]; llm_available: boolean };
 

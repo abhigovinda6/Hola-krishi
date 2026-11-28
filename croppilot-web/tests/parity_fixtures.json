@@ -4410,7 +4410,7 @@
 "irrigation": "full",
 "previous_crop": "maize"
 },
-"district": "BELLARY",
+"district": "VIJAYANAGARA",
 "results": [
 {
 "crop": "sunflower",
@@ -4430,12 +4430,12 @@
 "crop": "jowar",
 "feasible": true,
 "rank": 2,
-"net_typical": 12645.265284047235,
-"net_worst": -3692.5068755177344,
+"net_typical": 12895.777462903692,
+"net_worst": -3593.0298466626373,
 "yields": {
-"bad": 4.377715917910146,
-"typical": 7.716934103377113,
-"good": 10.976858567150828
+"bad": 4.4181858775758425,
+"typical": 7.788273591311632,
+"good": 11.078334549557814
 },
 "yield_method": "model",
 "price_base": 3749.0

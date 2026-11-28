@@ -17,7 +17,11 @@ export interface CropResult {
   last_yield_year?: number; price_basis?: string; score?: number; rank?: number;
   soil_nudge?: number; soil_notes?: string[];
 }
-export interface Context { taluk: string; district: string; market: string; market_method: string; season: Season; normal: Normal; field: Field; soil_npk: "used" | "not_provided" }
+export interface Context { taluk: string; district: string; yield_district: string; market: string; market_method: string; season: Season; normal: Normal; field: Field; soil_npk: "used" | "not_provided" }
+
+export function yieldDistrict(district: string) {
+  return DATA.district_yield_from?.[district] ?? district;
+}
 
 export function locate(taluk: string) {
   const r = DATA.taluks.find((t) => t.taluk === taluk)!;
@@ -30,7 +34,8 @@ export function normalWeather(district: string, season: Season): Normal {
 
 export function feasibility(f: Field, district: string, season: Season) {
   const normal = normalWeather(district, season);
-  const cov = new Map(DATA.coverage.filter((c) => c.district === district && c.season === season).map((c) => [c.crop, c]));
+  const src = yieldDistrict(district);
+  const cov = new Map(DATA.coverage.filter((c) => c.district === src && c.season === season).map((c) => [c.crop, c]));
   const out: Record<string, { feasible: boolean; data_ok: boolean; reasons: string[] }> = {};
   for (const [c, a] of Object.entries(DATA.crops)) {
     if (!a.seasons.includes(season)) continue;
@@ -68,7 +73,7 @@ export function yieldFeatures(crop: string, season: Season, normal: Normal, hm: 
 }
 
 export async function yieldEstimate(district: string, season: Season, crop: string, normal: Normal, predict: Predict) {
-  const k = `${district}|${season}|${crop}`, ck = `${crop}|${season}`;
+  const k = `${yieldDistrict(district)}|${season}|${crop}`, ck = `${crop}|${season}`;
   const method = DATA.meta.yield_method[ck] ?? "base_hist_mean";
   const hm = DATA.meta.hist_mean_yield[k], last = DATA.meta.last_yield[k];
   let point: number;
@@ -104,15 +109,16 @@ export async function evaluate(input: unknown, predict: Predict): Promise<{ resu
     if (fe.feasible) {
       const { ys, method: ym } = await yieldEstimate(district, season, c, normal, predict);
       const { ps, method: pm, msp } = priceEstimate(c, season);
-      const hm = DATA.meta.hist_mean_yield[`${district}|${season}|${c}`];
-      const cost = DATA.costs[c] * hm; // Rs/acre (approximation: CACP all-India cost/q x district mean yield)
+      const src = yieldDistrict(district);
+      const hm = DATA.meta.hist_mean_yield[`${src}|${season}|${c}`];
+      const cost = DATA.costs[c] * hm; // Rs/acre (approximation: CACP all-India cost/q x parent-district mean yield)
       const grid: Record<string, number> = {};
       for (const y of SCEN) for (const p of PSCEN) grid[`${y}/${p}`] = ys[y] * farmgate(ps[p]) - cost;
       const vals = Object.values(grid);
       Object.assign(r, { yields: ys, yield_method: ym, prices: ps, price_method: pm, msp, cost, grid,
         net_typical: grid["typical/base"], net_worst: Math.min(...vals), net_best: Math.max(...vals),
-        last_yield_year: DATA.meta.last_yield_year[`${district}|${season}|${c}`],
-        price_basis: DATA.coverage.find((x) => x.district === district && x.season === season && x.crop === c)?.price_basis ?? "" });
+        last_yield_year: DATA.meta.last_yield_year[`${src}|${season}|${c}`],
+        price_basis: DATA.coverage.find((x) => x.district === src && x.season === season && x.crop === c)?.price_basis ?? "" });
     }
     res.push(r);
   }
@@ -127,5 +133,5 @@ export async function evaluate(input: unknown, predict: Predict): Promise<{ resu
   ok.sort((x, y) => y.score! - x.score!);
   ok.forEach((r, i) => (r.rank = i + 1));
   return { results: [...ok, ...res.filter((r) => !r.feasible)],
-           ctx: { taluk: f.taluk, district, market, market_method: how, season, normal, field: f, soil_npk: npkGiven ? "used" : "not_provided" } };
+           ctx: { taluk: f.taluk, district, yield_district: yieldDistrict(district), market, market_method: how, season, normal, field: f, soil_npk: npkGiven ? "used" : "not_provided" } };
 }

@@ -14,6 +14,7 @@ export interface EngineData {
   irr_level: Record<Irrigation, number>; soil_types: string[]; yield_features: string[];
   crop_code: Record<string, number>; season_code: Record<Season, number>;
   crops: Record<string, CropCfg>;
+  district_yield_from?: Record<string, string>;
   taluks: { taluk: string; district: string; market: string; market_method: string }[];
   coverage: { district: string; season: Season; crop: string; included: boolean; exclusion_reason: string; price_basis: string; yield_seasons: number }[];
   normals: Record<string, Normal>; rain_hist: Record<string, number[]>; rain_years: [number, number]; msp_prev: Record<string, number>; msp: Record<string, number>; costs: Record<string, number>;

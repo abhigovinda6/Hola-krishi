@@ -48,6 +48,20 @@ describe("profit math & ranking", () => {
   it("price scenarios ordered low <= base <= high", () => {
     const { ps } = priceEstimate("wheat", "Rabi"); expect(ps.low).toBeLessThanOrEqual(ps.base); expect(ps.base).toBeLessThanOrEqual(ps.high);
   });
+  it("Hosapete plans as Vijayanagara, with Bellary yields and its own rain", async () => {
+    const field = { taluk: "Hosapete", season: "Kharif" as const, area_acres: 2, soil_ph: 7, soil_type: "red" as const, irrigation: "full" as const };
+    const hos = await evaluate(field, onnxPredict);
+    const bal = await evaluate({ ...field, taluk: "Ballari" }, onnxPredict);
+    expect(hos.ctx.district).toBe("VIJAYANAGARA");
+    expect(hos.ctx.yield_district).toBe("BELLARY");
+    expect(Math.abs(hos.ctx.normal.rain_main - bal.ctx.normal.rain_main)).toBeGreaterThan(5);
+    const h = Object.fromEntries(hos.results.map((r) => [r.crop, r]));
+    const b = Object.fromEntries(bal.results.map((r) => [r.crop, r]));
+    expect(h.jowar.yields!.typical).toBeCloseTo(b.jowar.yields!.typical, 6);
+    expect(Math.abs(h.maize.yields!.typical - b.maize.yields!.typical)).toBeGreaterThan(1e-4);
+    expect(DATA.taluks.length).toBe(240);
+    expect(new Set(DATA.taluks.map((t) => t.district)).size).toBe(31);
+  });
   it("V1 ranks sunflower first; grid ordered; ranks contiguous", async () => {
     const { results, ctx } = await evaluate(V1, onnxPredict);
     const ok = results.filter((r) => r.feasible);
